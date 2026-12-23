@@ -21,3 +21,5 @@ This repository contains the LaTeX source, compiled PDF, and standalone zero-dep
 ```bash
 python code/verify_z_ramsey.py
 ```
+
+DOI: [10.5281/zenodo.25550673](https://doi.org/10.5281/zenodo.25550673)
