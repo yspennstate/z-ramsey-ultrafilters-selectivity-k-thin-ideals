@@ -1,0 +1,1152 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\definecolor{glight}{rgb}{0.90,0.90,0.90}
+\definecolor{gmid}{rgb}{0.55,0.55,0.55}
+\definecolor{gdark}{rgb}{0.22,0.22,0.22}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\odd}{\operatorname{odd}}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\thin}{\text{-thin}}
+
+\title{Partition Regularity Outside $k$-Thin Ideals and\\
+Selectivity of $G$-Ramsey Ultrafilters}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present two results on translation-invariant pair colorings and $G$-Ramsey ultrafilters. First, we give an
+independent, self-contained proof that every finite translation-invariant pair coloring of $\mathbb{Z}$ admits a single
+monochromatic set containing strongly superincreasing binary subset-sum cubes of every dimension, hence lying
+simultaneously outside every $k$-thin ideal ($k\ge1$). This answers a question of Corona-Garc\'ia,
+Fern\'andez-Bret\'on, and Ramos-Garc\'ia, whose answer was first made public by Mira; in contrast, $3$-term arithmetic
+progressions fail already for two colors, as shown by Protasov and Protasova. Second, we give an independent $2$-adic proof of Mira's
+theorem that every nonprincipal $\mathbb{Z}$-Ramsey ultrafilter is selective, extracting a $1$-thin member directly,
+and establish a new group-theoretic extension: every nonprincipal $G$-Ramsey ultrafilter admitting a homomorphism to
+$\mathbb{Z}$ with nonprincipal pushforward is selective. In particular, selectivity holds on every infinite
+polycyclic-by-finite group, including all finitely generated infinite abelian and nilpotent groups.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} Primary 03E05, 05D10; Secondary 54D80, 22A15.\\
+\textbf{Keywords.} $k$-thin ideal, binary subset-sum cube, central set, $\mathbb{Z}$-Ramsey ultrafilter,
+$G$-Ramsey ultrafilter, selective ultrafilter, polycyclic-by-finite group, $2$-adic valuation.
+
+\section{Introduction}\label{sec:intro}
+
+Let \phantomsection\label{def:Gset}$G$ be a countably infinite group with identity element $e_G$, written additively
+when $G=\mathbb{Z}$ (with positive integers $\mathbb{N}_+=\{1,2,\dots\}$ and nonnegative integers
+$\mathbb{N}_0=\{0,1,2,\dots\}$). For a set $X$ and an integer $n\ge1$, let
+\phantomsection\label{def:Xn}$[X]^n$ denote the family of $n$-element subsets of $X$. A coloring
+$c\colon[G]^n\to\{1,\dots,r\}$ is \emph{left-$G$-invariant} (or simply \emph{$\mathbb{Z}$-invariant} when
+$G=\mathbb{Z}$) if $c(\{gx_1,\dots,gx_n\})=c(\{x_1,\dots,x_n\})$ for every $g\in G$ and every
+$\{x_1,\dots,x_n\}\in[G]^n$. When $G=\mathbb{Z}$ and $n=2$, a coloring $c\colon[\mathbb{Z}]^2\to\{1,\dots,r\}$ is
+$\mathbb{Z}$-invariant if and only if $c(\{x,y\})$ depends solely on the positive distance $|y-x|\in\mathbb{N}_+$.
+
+Following Protasov~\cite{Pro01}, Petrenko and Protasov~\cite{PP15,PP17}, and Corona-Garc\'ia, Fern\'andez-Bret\'on,
+and Ramos-Garc\'ia~\cite{CGFR26}, a subset $A\subseteq G$ is called \emph{$k$-thin} ($k\ge1$) if
+\phantomsection\label{def:kthin}$|gA\cap A|\le k$ for every $g\in G\setminus\{e_G\}$; on $\mathbb{Z}$, this means that
+every positive integer \phantomsection\label{def:ddiff}$d\in\mathbb{N}_+$ occurs as a difference $y-x=d$ with $x,y\in A$ at most $k$ times (so $1$-thin
+sets on $\mathbb{Z}$ are precisely Sidon sets, or $B_2$-sequences~\cite{ET41}). For each integer $k\ge1$, let
+\phantomsection\label{def:Ikthin}$\mathcal{I}_{k\thin}$ denote the ideal on $\mathbb{Z}$ consisting of all subsets
+covered by finitely many $k$-thin sets:
+\begin{equation}\label{eq:Ikthin}
+  \mathcal{I}_{k\thin}\ :=\ \Bigl\{S\subseteq\mathbb{Z} : \exists\,t\ge1,\ \exists\,A_1,\dots,A_t\subseteq\mathbb{Z}
+  \text{ all }k\text{-thin such that }S\subseteq\bigcup_{j=1}^t A_j\Bigr\}.
+\end{equation}
+Each $\mathcal{I}_{k\thin}$ is a tall $F_\sigma$-ideal on $\mathbb{Z}$ (hence determined by a lower semicontinuous
+submeasure via Mazur's theorem~\cite{Maz91} and inducing a $\sigma$-closed quotient
+\phantomsection\label{def:PZ}$\mathcal{P}(\mathbb{Z})/\mathcal{I}_{k\thin}$~\cite{JK84,HV11}), and
+$\mathcal{I}_{1\thin}\subseteq\mathcal{I}_{2\thin}\subseteq\cdots\subseteq\mathcal{W}$, where
+\phantomsection\label{def:W}$\mathcal{W}$ is the \emph{van der Waerden ideal} of subsets of $\mathbb{Z}$ containing
+no arbitrarily long arithmetic progressions. For an ideal $\mathcal{I}$ on $\mathbb{Z}$, write
+\phantomsection\label{def:Iplus}$\mathcal{I}^+:=\mathcal{P}(\mathbb{Z})\setminus\mathcal{I}$ for the family of
+$\mathcal{I}$-positive sets. Following Hru\v{s}\'ak, Meza-Alc\'antara, Th\"ummel, and
+Uzc\'ategui~\cite{HMTU17} and~\cite{CGFR26}, we write
+\phantomsection\label{def:arrow}$\mathbb{Z}\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{I}^+)_r^2$ if every
+$\mathbb{Z}$-invariant coloring $c\colon[\mathbb{Z}]^2\to\{1,\dots,r\}$ admits a $c$-monochromatic set
+$E\in\mathcal{I}^+$, and $\mathcal{I}^+\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{I}^+)_r^2$ if this holds
+inside every $Z\in\mathcal{I}^+$. Corona-Garc\'ia, Fern\'andez-Bret\'on, and Ramos-Garc\'ia proved that the hereditary
+relation fails for both $\mathcal{W}$ and $\mathcal{I}_{k\thin}$~\cite[Theorem~3.6]{CGFR26}, while proving via the
+Central Sets Theorem~\cite{Fur81,DHS08,HS12} that every $\mathbb{Z}$-invariant finite coloring of $[\mathbb{Z}]^2$
+admits a monochromatic set that is not $k$-thin for any $k\ge1$~\cite[Theorem~6.2]{CGFR26}. Because avoiding
+individual $k$-thin sets does not rule out being covered by finitely many $k$-thin sets, they posed the following
+question~\cite[Question~6.6]{CGFR26}: does
+$\mathbb{Z}\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{I}_{k\thin}^+)_2^2$ hold?
+
+In parallel, Petrenko and Protasov~\cite{PP15,PP17} introduced $(G,n)$-Ramsey ultrafilters (see
+also~\cite{PP18} and recent work on the $\mathbb{Z}$-Ramsey theorem~\cite{AFRV26}): a nonprincipal ultrafilter
+\phantomsection\label{def:u}$u$ on $G$ is \emph{$(G,n)$-Ramsey} if for every left-$G$-invariant coloring
+$c\colon[G]^n\to\{0,1\}$ there exists a $c$-monochromatic member \phantomsection\label{def:H}$H\in u$; when $n=2$,
+we call $u$ simply \emph{$G$-Ramsey} (or \emph{$\mathbb{Z}$-Ramsey} when $G=\mathbb{Z}$). Recall that a nonprincipal
+ultrafilter $u$ on a countable set $X$ is \emph{selective} (or \emph{Ramsey}) if every pair coloring
+\phantomsection\label{def:f}$f\colon[X]^2\to\{0,1\}$ without invariance admits an $f$-monochromatic member $H\in u$
+(equivalently, every partition of $X$ either has a piece in $u$ or a selector in $u$~\cite{Boo70}, or $u$ meets every
+analytic tall ideal~\cite{Mat77}). Every $G$-Ramsey ultrafilter is automatically homogeneous for all finite
+left-$G$-invariant $r$-colorings ($r\ge2$) by inductively merging colors and intersecting members of $u$.
+
+Protasov~\cite{Pro01} proved the closest earlier analogue for sum colorings: on any abelian group with no elements of
+order $2$, every PS-ultrafilter is selective. For difference colorings, Petrenko and Protasov proved that every
+$\mathbb{Z}$-Ramsey ultrafilter containing a $1$-thin set is selective~\cite[Theorem~5.7]{PP15},~\cite[Theorem~2.6]{PP17},
+that every $\mathbb{Z}$-Ramsey $Q$-point is selective~\cite[Corollary~2.7]{PP17}, and that every $(\mathbb{Z},4)$-Ramsey
+ultrafilter is selective~\cite[Corollary~2.8]{PP17}, conjecturing~\cite{PP17} and asking~\cite[Question~5.1]{PP15}
+(restated in~\cite{PP18}) whether every nonprincipal $\mathbb{Z}$-Ramsey ultrafilter is selective. Corona-Garc\'ia,
+Fern\'andez-Bret\'on, and Ramos-Garc\'ia~\cite{CGFR26} showed that the existence of a $\mathbb{Z}$-Ramsey ultrafilter
+implies the existence of a $P$-point~\cite[Theorem~4.6]{CGFR26} (hence is independent of \phantomsection\label{def:ZFC}$\mathrm{ZFC}$ by Shelah's
+model without $P$-points~\cite{She98}), improved the tuple threshold to $(\mathbb{Z},3)$-Ramsey~\cite[Theorem~5.1]{CGFR26},
+and proved that every $\mathbb{Z}$-Ramsey $P$-point is selective~\cite[Theorem~5.6]{CGFR26}. Very recently,
+Mira~\cite{Mir26} first made public an affirmative resolution of~\cite[Question~5.1]{PP15} (using two
+translation-invariant colorings to extract a $1$-thin member, followed by a third coloring encoding an arbitrary pair
+coloring), and in an accompanying public note~\cite{Mir26b} also first made public an affirmative answer
+to~\cite[Question~6.6]{CGFR26} (via subset-sum cubes in central sets using the first-entries matrix lemma
+of~\cite{HLS02}) together with a two-coloring selectivity variant.
+
+\medskip
+\noindent\textbf{Contributions and attribution.}
+Classical characterizations of selective ultrafilters and $F_\sigma$-ideals are due to Booth~\cite{Boo70},
+Mathias~\cite{Mat77}, Just and Krawczyk~\cite{JK84}, Mazur~\cite{Maz91}, Shelah~\cite{She98}, Hru\v{s}\'ak and
+Verner~\cite{HV11}, and Hru\v{s}\'ak, Meza-Alc\'antara, Th\"ummel, and Uzc\'ategui~\cite{HMTU17}; Hindman's theorem,
+Deuber sets, image partition regular matrices, the Central Sets Theorem, and $\beta\mathbb{N}_+$ are due to
+Deuber~\cite{Deu73}, Hindman~\cite{Hin74}, Furstenberg~\cite{Fur81}, Hindman, Leader, and Strauss~\cite{HLS02},
+De, Hindman, and Strauss~\cite{DHS08}, and Hindman and Strauss~\cite{HS12}; $k$-thin sets,
+$G$-Ramsey ultrafilters, and the questions studied here are due to Protasov~\cite{Pro01}, Petrenko and
+Protasov~\cite{PP15,PP17}, Protasov and Protasova~\cite{PP18}, Aceves-Mart\'inez, Fern\'andez-Bret\'on,
+Romero-Garc\'ia, and Villag\'omez-Canela~\cite{AFRV26}, and Corona-Garc\'ia, Fern\'andez-Bret\'on, and
+Ramos-Garc\'ia~\cite{CGFR26}.
+The affirmative answers to~\cite[Question~5.1]{PP15} and~\cite[Question~6.6]{CGFR26} and the cube counting bound of
+\cref{prop:sharp}\textup{(ii)} were first made public by Mira~\cite{Mir26,Mir26b}. The proofs of \cref{thm:cubes} and
+\cref{thm:selective} given here are independent of~\cite{Mir26,Mir26b}. What is new beyond
+Mira~\cite{Mir26,Mir26b} is: (i)~\cref{cor:groups}, extending selectivity to every nonprincipal $G$-Ramsey ultrafilter
+admitting a homomorphism to $\mathbb{Z}$ with nonprincipal pushforward and hence to all infinite polycyclic-by-finite
+groups; (ii)~the alternative $2$-adic valuation and block-gap proof of \cref{thm:selective}; and (iii)~the infinite
+$\FS$-family formulation with strongly superincreasing steps $d^{(j)}_n>2\sum_{i<j}d^{(i)}_n$ in \cref{lem:signedcubes}.
+\Cref{prop:sharp}\textup{(i)} is due to Protasov and Protasova~\cite[Proposition~3.1]{PP18} and is included with a
+short proof to record the exact sharpness boundary against $\mathcal{W}$. In \cref{lem:signedcubes}, the finite
+($n=0$) consequence yields Deuber $(m,1,1)$-sets in central sets (known via~\cite{Deu73},~\cite[Theorem~8.22]{Fur81},
+\cite[Lemma~2.8]{HLS02}, and~\cite{HS12}), while the lemma packages the full infinite $\FS$-family inside
+$\mathbb{N}_+$ for the $C^*$-attachment recursion of~\cite[Theorems~6.2 and~6.5]{CGFR26}. In \cref{sec:selective},
+the coloring $c_1$ is the valuation-and-odd-part component of~\cite[Lemma~4.4]{CGFR26}, \cref{lem:2adic}\textup{(i)}--\textup{(ii)}
+follow~\cite[Lemma~4.5(1),(3)]{CGFR26}, and the block-separation device of Step~3 is related in spirit
+to~\cite[Proposition~1.6]{PP18}.
+
+\section{Main results}\label{sec:results}
+
+Our first theorem answers~\cite[Question~6.6]{CGFR26} affirmatively and simultaneously for every finite number of
+colors $r\ge1$ and every $k\ge1$ (first made public by Mira~\cite{Mir26b}; proved independently here directly from the
+Central Sets Theorem), by constructing a single monochromatic set containing strongly superincreasing binary
+subset-sum cubes of every dimension.
+
+\begin{theorem}[Simultaneous positivity outside all $k$-thin ideals; cf.\ Mira~\cite{Mir26b}]\label{thm:cubes}
+For every integer $r\ge1$ and every $\mathbb{Z}$-invariant coloring $c\colon[\mathbb{Z}]^2\to\{1,\dots,r\}$, there
+exists a single $c$-monochromatic set $E\subseteq\mathbb{Z}$ containing, for every integer $m\ge1$, a binary
+subset-sum $m$-cube
+\begin{equation}\label{eq:Qm}
+  Q_m\ =\ \Bigl\{a_m + \sum_{i\in I} d^{(m)}_i : I\subseteq\{1,\dots,m\}\Bigr\}
+\end{equation}
+of cardinality $|Q_m|=2^m$ (with $a_m\in\mathbb{Z}$ and strongly superincreasing steps
+$d^{(m)}_1,\dots,d^{(m)}_m\in\mathbb{N}_+$ satisfying $d^{(m)}_j>2\sum_{i=1}^{j-1}d^{(m)}_i$). Consequently,
+$E\in\bigcap_{k=1}^{\infty}\mathcal{I}_{k\thin}^+$; in particular,
+\[
+  \mathbb{Z}\ \xrightarrow{\ \mathrm{left\text{-}inv.}\ }\ \Bigl(\bigcap_{k=1}^{\infty}\mathcal{I}_{k\thin}^+\Bigr)_r^2
+\]
+for every $r\ge1$, and $\mathbb{Z}\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{I}_{k\thin}^+)_r^2$ holds for all
+$k,r\ge1$.
+\end{theorem}
+
+The proof of \cref{thm:cubes} avoids the $l$-pattern machinery of~\cite[Section~6]{CGFR26} and combines signed-difference
+cubes in central sets (\cref{lem:signedcubes}, proved directly from the $\mathbb{N}_+$-valued Central Sets
+Theorem~\cite{Fur81,DHS08,HS12} via a strictly positive coefficient shift) with the $C^*$-attachment recursion
+of~\cite[Theorems~6.2 and~6.5]{CGFR26} (\cref{fig:constructions}(a)). An elementary double-counting bound
+$s(s-1)\le k(3^m-1)$ for any $k$-thin subset $S\subseteq Q_m$ of cardinality $s$ shows that the exponential ratio
+$(4/3)^m$ defeats every finite cover by $t$ $k$-thin sets once $m$ is large.
+
+We record the sharpness boundary of \cref{thm:cubes} against the larger van der Waerden ideal $\mathcal{W}$ together
+with the cube counting bound.
+
+\begin{proposition}[Sharpness against $\mathcal{W}$ and cube counting bound]\label{prop:sharp}
+\leavevmode
+\begin{enumerate}
+\item[\textup{(i)}] \textup{(Protasov--Protasova~\cite[Proposition~3.1]{PP18})} Unlike
+$\mathcal{I}_{k\thin}\subsetneq\mathcal{W}$ (strict by \cref{thm:cubes} and $c_{\mathrm{ap}}$), the van der Waerden
+ideal fails the global invariant partition relation
+already for two colors: $\mathbb{Z}\not\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{W}^+)_2^2$. Indeed, the
+$\mathbb{Z}$-invariant $2$-coloring \phantomsection\label{def:cap}$c_{\mathrm{ap}}(\{x,y\}):=v_2(|y-x|)\bmod 2$
+admits no monochromatic $3$-term arithmetic progression in $\mathbb{Z}$.
+\item[\textup{(ii)}] For every superincreasing binary $m$-cube $Q_m$ as in~\eqref{eq:Qm} (requiring only
+$d^{(m)}_j>\sum_{i=1}^{j-1}d^{(m)}_i$), every $k$-thin subset $S\subseteq Q_m$ of cardinality $s=|S|$ satisfies
+\begin{equation}\label{eq:kthinbound}
+  s(s-1)\ \le\ k(3^m-1).
+\end{equation}
+For $k=1$, inequality~\eqref{eq:kthinbound} holds with equality at $m=1$ ($s=2$), while at $m=2$ the implied integer
+upper bound $s\le\lfloor(1+\sqrt{4\cdot3^m-3})/2\rfloor=3$ is attained ($s=3$, giving $6<8$) and the full $4$-element
+cube $Q_2$ is not $1$-thin.
+\end{enumerate}
+\end{proposition}
+
+Our second result gives an independent $2$-adic proof of the selectivity of $\mathbb{Z}$-Ramsey ultrafilters (first
+made public by Mira~\cite{Mir26}) extracting a $1$-thin member directly, and extends selectivity to a broad family of
+countable groups.
+
+\begin{theorem}[Selectivity of $\mathbb{Z}$-Ramsey ultrafilters; cf.\ Mira~\cite{Mir26}]\label{thm:selective}
+Every nonprincipal $\mathbb{Z}$-Ramsey ultrafilter $u$ on $\mathbb{Z}$ contains a $1$-thin set and is therefore
+selective. In particular, for every integer $n\ge2$, a nonprincipal ultrafilter on $\mathbb{Z}$ is
+$(\mathbb{Z},n)$-Ramsey if and only if it is selective.
+\end{theorem}
+
+As in~\cite{Mir26}, our proof of \cref{thm:selective} uses two translation-invariant colorings to reach a $1$-thin set
+(followed by a third coloring encoding an arbitrary pair coloring to deduce selectivity; cf.\ also the two-coloring
+variant in~\cite{Mir26b}): a four-color
+$2$-adic valuation coloring $c_1$ (the valuation-and-odd-part coloring of~\cite[Lemma~4.4]{CGFR26}) forces $2$-adic
+convergence of a member $X_0\in u$ and yields a finite proximity valuation $e\colon X_0'\to\mathbb{N}_0$, after which
+a single $2$-coloring $c_2$ separates within-block distances from cross-block distances inside disjoint valuation
+windows (\cref{fig:constructions}(b)), producing a $1$-thin member $Y\in u$. Since every selective ultrafilter is a
+$P$-point, \cref{thm:selective} also recovers the $P$-point existence consequence of~\cite[Theorem~4.6]{CGFR26} as well
+as~\cite[Theorems~5.1 and~5.6]{CGFR26} and~\cite[Corollaries~2.7 and~2.8]{PP17}.
+
+Because left-invariant pair colorings pull back functorially along group homomorphisms and extend from subgroups to
+ambient groups, \cref{thm:selective} yields a new group-theoretic selectivity criterion.
+
+\begin{corollary}[Nonprincipal $\mathbb{Z}$-pushforwards and polycyclic-by-finite groups]\label{cor:groups}
+Let $G$ be a countably infinite group and let $u$ be a nonprincipal $G$-Ramsey ultrafilter on $G$.
+\begin{enumerate}
+\item[\textup{(i)}] If there exists a group homomorphism $\varphi\colon G\to\mathbb{Z}$ whose pushforward
+\phantomsection\label{def:pushforward}$\varphi(u):=\{S\subseteq\mathbb{Z}:\varphi^{-1}(S)\in u\}$ is nonprincipal,
+then $u$ is selective.
+\item[\textup{(ii)}] In particular, if $G$ is any infinite polycyclic-by-finite group (including every finitely
+generated infinite abelian group and every finitely generated infinite nilpotent group), then every nonprincipal
+$G$-Ramsey ultrafilter on $G$ is selective.
+\end{enumerate}
+\end{corollary}
+
+Note that in \cref{cor:groups}\textup{(i)}, the hypothesis must be placed on the pushforward $\varphi(u)$ rather than
+merely on the existence of a surjection $G\twoheadrightarrow\mathbb{Z}$: on $G=\mathbb{Z}\times B$, where
+\phantomsection\label{def:Bbool}$B=\bigoplus_{\omega}\mathbb{Z}/2\mathbb{Z}$ is the countable Boolean group, any nonselective $B$-Ramsey ultrafilter
+supported on $\{0\}\times B$ (which exists consistently~\cite[Remark~5.1]{PP15}) is $G$-Ramsey with principal
+projection onto $\mathbb{Z}$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=Stealth, font=\small, x=0.95cm, y=1cm]
+% ===== PANEL (a): Theorem 1 (A*-attachment of m-cubes) =====
+\draw[gdark, thick, rounded corners=2pt] (0, 5.75) rectangle (15.6, 11.10);
+\node[anchor=west, text=black, font=\footnotesize\bfseries] at (0.20, 10.76)
+  {(a) \Cref{thm:cubes}: Inductive $C^*$-attachment of strongly superincreasing $m$-cubes $Q_m$};
+
+% Left box: E_{m-1} ([0.25, 3.85] x [6.80, 9.35]) — spacious, zero border touch!
+\draw[black, thick, fill=glight, rounded corners=2pt] (0.25, 6.80) rectangle (3.85, 9.35);
+\node[text=black, font=\footnotesize\bfseries] at (2.05, 9.05) {Stage $m-1$: $E_{m-1}$};
+\fill[black] (0.85, 8.20) circle (2.2pt);
+\node[text=black, font=\scriptsize] at (0.85, 7.86) {$y$};
+\node[text=black, font=\scriptsize] at (1.92, 7.88) {$\cdots$};
+\fill[black] (3.00, 8.20) circle (2.5pt);
+\node[text=black, font=\scriptsize] at (3.00, 7.86) {$b$};
+\draw[black, <->] (0.98, 8.20) -- (2.88, 8.20);
+\node[text=black, font=\scriptsize] at (1.93, 8.48) {$b-y\in C_0^*$};
+\node[text=black, font=\scriptsize] at (2.05, 7.42) {$b=\max E_{m-1}$};
+\node[text=black, font=\scriptsize] at (2.05, 7.06) {$D^+(E_{m-1})\subseteq C_0^*$};
+
+% Middle box: Attached cube Q_m ([4.60, 10.65] x [6.90, 9.30])
+\draw[black, thick, fill=white, rounded corners=2pt] (4.60, 6.90) rectangle (10.65, 9.30);
+\node[text=black, font=\footnotesize\bfseries] at (7.62, 9.00) {Attached $m$-cube $Q_m$ ($|Q_m|=2^m$)};
+\coordinate (c000) at (5.08, 7.26);
+\coordinate (c100) at (6.12, 7.26);
+\coordinate (c010) at (5.56, 7.64);
+\coordinate (c110) at (6.60, 7.64);
+\coordinate (c001) at (5.08, 8.06);
+\coordinate (c101) at (6.12, 8.06);
+\coordinate (c011) at (5.56, 8.44);
+\coordinate (c111) at (6.60, 8.44);
+\draw[gmid] (c010)--(c110) (c010)--(c011) (c000)--(c010);
+\draw[black, thick] (c000)--(c100)--(c101)--(c001)--cycle;
+\draw[black, thick] (c100)--(c110)--(c111)--(c101) (c001)--(c011)--(c111);
+\foreach \p in {c000,c100,c010,c110,c001,c101,c011,c111} {
+  \fill[black] (\p) circle (1.8pt);
+}
+\node[text=black, font=\scriptsize, align=left] at (8.70, 7.88)
+  {$q = b + d_{m+1} + \sum_{i\in I} d_i$\\[4pt]
+   $D^+(Q_m)\subseteq C_m$\\[3pt]
+   $|D^+(Q_m)| \le (3^m - 1)/2$};
+
+% Top arrow: b -> Q_m routed cleanly outside box borders
+\draw[black, thick, ->] (3.00, 9.35) .. controls (3.35, 9.95) and (4.45, 9.95) .. (4.95, 9.30);
+\node[text=black, font=\scriptsize, fill=white, inner sep=1.5pt] at (4.55, 10.10)
+  {$q-b = d_{m+1}+\sum_{i\in I} d_i \in C_m\subseteq C_0^*$};
+
+% Bottom arrow: y -> Q_m routed cleanly outside box borders
+\draw[black, thick, ->] (0.90, 6.80) .. controls (1.75, 6.26) and (4.40, 6.26) .. (5.15, 6.90);
+\node[text=black, font=\scriptsize, fill=white, inner sep=1.5pt] at (4.95, 6.10)
+  {$q-y=(b-y)+(q-b)\in C_0^*$ since $q-b\in C_m\subseteq C_0^*-(b-y)$};
+
+% Right summary box: Counting obstruction ([11.00, 15.35] x [6.10, 10.20])
+\draw[black, thick, fill=glight, rounded corners=2pt] (11.00, 6.10) rectangle (15.35, 10.20);
+\node[text=black, font=\footnotesize\bfseries] at (13.18, 9.85) {$k$-thin obstruction};
+\draw[gmid] (11.25, 9.57) -- (15.10, 9.57);
+\node[text=black, font=\footnotesize, align=left] at (13.18, 7.82)
+  {If $Q_m\subseteq\bigcup_{j=1}^t A_j$\\
+   with each $A_j$ $k$-thin,\\
+   some $S\!=\!Q_m\!\cap\!A_j$ has\\
+   $s=|S|\ge 2^m/t$, yet\\[3pt]
+   $s(s-1)\le k(3^m-1)$.\\[4pt]
+   Since $(4/3)^m\!\to\!\infty$,\\
+   every $(k,t)$ fails.};
+
+% ===== PANEL (b): Theorem 3 (Disjoint 2-adic windows) =====
+\draw[gdark, thick, rounded corners=2pt] (0, 0) rectangle (15.6, 5.45);
+\node[anchor=west, text=black, font=\footnotesize\bfseries] at (0.20, 5.12)
+  {(b) \Cref{thm:selective}: Disjoint $2$-adic windows and gap cutoffs force a $1$-thin selector $Y\in u$};
+
+% Axes for Panel (b)
+\draw[black, thick, ->] (1.75, 0.72) -- (11.90, 0.72);
+\draw[black, thick, ->] (1.75, 0.72) -- (1.75, 4.72);
+\node[text=black, font=\scriptsize] at (11.25, 1.08) {$v_2(|y-x|)$};
+\node[text=black, font=\footnotesize, rotate=90] at (0.38, 2.72) {gap $|y-x|$};
+
+% Window 0: [M_{s_0}, M_{s_1}) = [2.10, 5.90], split at M_{s_0+1} = 4.20; within height y=1.82
+\fill[glight] (2.10, 0.72) rectangle (5.90, 1.82);
+\draw[black, thick] (2.10, 0.72) rectangle (5.90, 1.82);
+\node[text=black, font=\footnotesize, align=center] at (4.00, 1.27)
+  {within $J_0$: $c_2=0$\\[-1pt]$|y-x|\le R_{s_0+1}$};
+
+% Cross-block region (c2=1) in Window 0: y in [1.82, 4.50]; label placed cleanly ABOVE y=2.65!
+\draw[black, dashed, thick] (2.10, 1.82) rectangle (4.20, 4.50);
+\node[text=black, font=\scriptsize, align=center] at (3.15, 3.60)
+  {cross $J_0\!\to\!J_\ell$\\[1pt]$\ell>0,\ c_2=1$\\[1pt]$v_2=e(x)$};
+
+% Window 1: [M_{s_1}, M_{s_2}) = [6.50, 10.30], split at M_{s_1+1} = 8.60; within height y=2.45 (well BELOW 3.60!)
+\fill[glight] (6.50, 0.72) rectangle (10.30, 2.45);
+\draw[black, thick] (6.50, 0.72) rectangle (10.30, 2.45);
+\node[text=black, font=\footnotesize, align=center] at (8.40, 1.58)
+  {within $J_1$: $c_2=0$\\[-1pt]$|y-x|\le R_{s_1+1}$};
+
+% Cross-block region (c2=1) in Window 1: y in [2.45, 4.50]
+\draw[black, dashed, thick] (6.50, 2.45) rectangle (8.60, 4.50);
+\node[text=black, font=\scriptsize, align=center] at (7.55, 3.60)
+  {cross $J_1\!\to\!J_\ell$\\[1pt]$\ell>1,\ c_2=1$};
+
+% Horizontal dotted guide lines for R_{s_0+1} (y=1.82) and R_{s_1+1} (y=2.45 — pure open space below J_0 label!)
+\draw[gmid, densely dotted] (1.75, 1.82) -- (2.10, 1.82);
+\node[anchor=east, text=black, font=\scriptsize] at (1.68, 1.82) {$R_{s_0+1}$};
+\draw[gmid, densely dotted] (1.75, 2.45) -- (6.50, 2.45);
+\node[anchor=east, text=black, font=\scriptsize] at (1.68, 2.45) {$R_{s_1+1}$};
+
+% Vertical ticks for M_{s_j}
+\foreach \x in {2.10, 4.20, 5.90, 6.50, 8.60, 10.30} {
+  \draw[black] (\x, 0.72) -- (\x, 0.60);
+}
+\node[text=black, font=\scriptsize] at (2.10, 0.36) {$M_{s_0}$};
+\node[text=black, font=\scriptsize] at (4.20, 0.36) {$M_{s_0+1}$};
+\node[text=black, font=\scriptsize] at (6.20, 0.36) {$M_{s_1}$};
+\node[text=black, font=\scriptsize] at (8.60, 0.36) {$M_{s_1+1}$};
+\node[text=black, font=\scriptsize] at (10.30, 0.36) {$M_{s_2}$};
+
+% Right summary callout in Panel (b)
+\draw[black, thick, fill=white, rounded corners=2pt] (12.15, 0.55) rectangle (15.35, 4.65);
+\node[text=black, font=\footnotesize, align=left] at (13.75, 2.60)
+  {Infinite $Y\!\in\!u$\\
+   forces $c_2\!\equiv\!1$\\
+   $\Rightarrow |Y\cap J_j|\!\le\!1$\\[5pt]
+   Disjoint bands\\
+   $[M_{s_j},M_{s_j+1})$\\
+   $\Rightarrow y\!-\!x\!=\!y'\!-\!x'$\\
+   forces $j\!=\!j'$,\\
+   $x\!=\!x'$, $y\!=\!y'$\\
+   ($Y$ is $1$-thin).};
+\end{tikzpicture}
+\caption{Overview of the two main constructions. \textbf{(a)}~In \cref{thm:cubes}, each $(m+1)$-dimensional
+signed-difference cube inside $C_m=C_0^*\cap\bigcap_{y\in E_{m-1}\setminus\{b\}}(C_0^*-(b-y))$ attaches a $2^m$-point
+cube $Q_m$ above $b=\max E_{m-1}$ with all positive differences staying in $C_0^*$; the exponential gap between $2^m$
+and $\sqrt{3^m}$ precludes any finite cover by $k$-thin sets. \textbf{(b)}~In \cref{thm:selective}, the $2$-adic
+proximity function $e(x)$ partitions $X_0'\in u$ into finite blocks $I_s$; selecting one parity
+$X_1=\bigsqcup_{j\ge0}J_j\in u$ creates disjoint valuation windows $[M_{s_j},M_{s_{j+1}})$ in which $c_2$ separates
+within-block gaps ($|y-x|\le R_{s_j+1}$, color~$0$) from cross-block gaps ($|y-x|>R_{s_j+1}$, color~$1$), forcing a
+$1$-thin selector $Y\in u$.}
+\label{fig:constructions}
+\end{figure}
+
+\section{Proof of \texorpdfstring{\cref{thm:cubes}}{Theorem 1} and \texorpdfstring{\cref{prop:sharp}}{Proposition 2}}\label{sec:cubes}
+
+Recall that the Stone--\v{C}ech compactification \phantomsection\label{def:betaN}$\beta\mathbb{N}_+$ (the space of
+ultrafilters on $\mathbb{N}_+$) carries the right-topological semigroup operation
+\[
+  p+q\ :=\ \bigl\{C\subseteq\mathbb{N}_+ : \{n\in\mathbb{N}_+ : C-n\in q\}\in p\bigr\},
+\]
+where \phantomsection\label{def:shift}$C-n:=\{x\in\mathbb{N}_+:x+n\in C\}$~\cite[Chapter~4]{HS12}. By the
+Ellis--Numakura lemma and the structure theorem for the smallest two-sided ideal~\cite[Theorems~2.5, 2.8, and~2.9]{HS12},
+$\beta\mathbb{N}_+$ contains minimal idempotents $p=p+p$ lying in the
+smallest two-sided ideal of $\beta\mathbb{N}_+$. A subset $C\subseteq\mathbb{N}_+$ is \emph{central} if $C\in p$ for
+some minimal idempotent $p\in\beta\mathbb{N}_+$~\cite[Definition~4.42]{HS12}. For an idempotent $p=p+p$ and any
+$C\in p$, write \phantomsection\label{def:Astar}$C^*:=\{n\in C : C-n\in p\}$. Because $C\in p=p+p$, we have
+$\{n\in\mathbb{N}_+:C-n\in p\}\in p$, hence $C^*\in p$. Moreover, for every $n\in C^*$, we have $C^*-n\in p$
+(\cite[Lemma~4.14]{HS12}): indeed, $C-n\in p=p+p$ implies $\{m\in\mathbb{N}_+:(C-n)-m\in p\}\in p$, and every
+$m\in(C-n)\cap\{m'\in\mathbb{N}_+:(C-n)-m'\in p\}\in p$ satisfies $m+n\in C$ and $C-(m+n)=(C-n)-m\in p$, so
+$m+n\in C^*$, i.e., $(C-n)\cap\{m'\in\mathbb{N}_+:(C-n)-m'\in p\}\subseteq C^*-n$.
+
+For a sequence $(s_n)_{n\ge0}$ in $\mathbb{N}_+$, denote its set of finite sums by
+\phantomsection\label{def:FS}$\FS((s_n)_{n\ge0}):=\{\sum_{n\in F}s_n : F\subset\mathbb{N}_0\text{ finite nonempty}\}$.
+For any subset $E\subseteq\mathbb{Z}$, write \phantomsection\label{def:Dplus}$D^+(E):=\{y-x : x,y\in E,\ x<y\}$ for
+its set of positive differences. We recall the classical Central Sets Theorem~\cite[Proposition~8.21]{Fur81}
+(see~\cite{DHS08}, \cite[Theorem~14.11]{HS12}, and~\cite[Theorem~6.1]{CGFR26}): if $B\subseteq\mathbb{N}_+$ is a
+central set and \phantomsection\label{def:zj}$\{(z^{(j)}_n)_{n\ge0}:1\le j\le L\}$ is any finite family of sequences in
+$\mathbb{N}_+$, then there exist a sequence \phantomsection\label{def:un}$(u_n)_{n\ge0}$ in $\mathbb{N}_+$ and a
+sequence \phantomsection\label{def:Wn}$(W_n)_{n\ge0}$ of pairwise disjoint nonempty finite subsets of $\mathbb{N}_0$
+(with $\max W_n<\min W_{n+1}$) such that
+\begin{equation}\label{eq:CST}
+  \FS\!\left(\Bigl(u_n+\sum_{t\in W_n}z^{(j)}_t\Bigr)_{n\ge0}\right)\ \subseteq\ B
+  \qquad\text{for every }j\in\{1,\dots,L\}.
+\end{equation}
+
+We now extract strongly superincreasing signed-difference cube sequences directly from~\eqref{eq:CST}, staying
+entirely inside $\mathbb{N}_+$ via a strictly positive coefficient shift. As noted in \cref{sec:intro}, the finite
+($n=0$) specialization yields Deuber $(m,1,1)$-sets in central sets~\cite{Deu73,Fur81,HS12}.
+
+\begin{lemma}[Signed-difference cubes in central sets]\label{lem:signedcubes}
+Let \phantomsection\label{def:Bcentral}$B\subseteq\mathbb{N}_+$ be a central set. For every integer $m\ge1$, there
+exist sequences \phantomsection\label{def:din}$(d^{(1)}_n)_{n\ge0},\dots,(d^{(m)}_n)_{n\ge0}$ in $\mathbb{N}_+$ such that:
+\begin{enumerate}
+\item[\textup{(a)}] for every $n\ge0$ and every $j\in\{2,\dots,m\}$,
+$d^{(j)}_n>2\sum_{i=1}^{j-1}d^{(i)}_n$;
+\item[\textup{(b)}] for every nonzero vector \phantomsection\label{def:eta}$\eta=(\eta_1,\dots,\eta_m)\in\{-1,0,1\}^m$
+whose last nonzero coordinate equals $+1$, writing $s^{(\eta)}_n:=\sum_{i=1}^m\eta_id^{(i)}_n\in\mathbb{N}_+$, we
+have $\FS((s^{(\eta)}_n)_{n\ge0})\subseteq B$.
+\end{enumerate}
+In particular, taking $n=0$, there exist strongly superincreasing positive integers $d_1,\dots,d_m\in\mathbb{N}_+$
+($d_j>2\sum_{i=1}^{j-1}d_i$) such that $\sum_{i=1}^m\eta_id_i\in B$ for every nonzero $\eta\in\{-1,0,1\}^m$ whose
+last nonzero coordinate equals $+1$.
+\end{lemma}
+
+\begin{proof}
+We induct on $m\ge1$. For $m=1$, since $B$ is central, $B$ belongs to an idempotent $p\in\beta\mathbb{N}_+$, so
+Hindman's finite sums theorem~\cite{Hin74} (or direct extraction using $B^*\in p$) yields a sequence
+$(d^{(1)}_n)_{n\ge0}$ in $\mathbb{N}_+$ with $\FS((d^{(1)}_n)_{n\ge0})\subseteq B$. Condition~\textup{(a)} is vacuous
+and the only admissible vector $\eta$ is $(+1)$, establishing the base case.
+
+For the inductive step, assume \phantomsection\label{def:deltan}$(\delta^{(1)}_n)_{n\ge0},\dots,(\delta^{(m)}_n)_{n\ge0}$
+in $\mathbb{N}_+$ satisfy~\textup{(a)} and~\textup{(b)} for $B$. For each of the $3^m$ vectors
+$\eta=(\eta_1,\dots,\eta_m)\in\{-1,0,1\}^m$ (including $\eta=0$), define a sequence $(z^{(\eta)}_n)_{n\ge0}$ in
+$\mathbb{N}_+$ by
+\begin{equation}\label{eq:zeta}
+  z^{(\eta)}_n\ :=\ \sum_{i=1}^m(\eta_i+2)\,\delta^{(i)}_n.
+\end{equation}
+Because $\eta_i+2\in\{1,2,3\}$ and $\delta^{(i)}_n\in\mathbb{N}_+$, every term $z^{(\eta)}_n$ is strictly positive.
+Applying the Central Sets Theorem~\eqref{eq:CST} to the central set $B$ and the finite family
+$\{(z^{(\eta)}_n)_{n\ge0}:\eta\in\{-1,0,1\}^m\}$ yields a sequence $(u_n)_{n\ge0}$ in $\mathbb{N}_+$ and pairwise
+disjoint nonempty finite subsets $W_0,W_1,\dots\subset\mathbb{N}_0$ satisfying~\eqref{eq:CST} for every
+$\eta\in\{-1,0,1\}^m$. Define for each $n\ge0$:
+\[
+  d^{(i)}_n\ :=\ \sum_{t\in W_n}\delta^{(i)}_t\quad(1\le i\le m),\qquad
+  d^{(m+1)}_n\ :=\ u_n+2\sum_{i=1}^m d^{(i)}_n.
+\]
+
+To verify~\textup{(a)}, for $2\le j\le m$ summing $\delta^{(j)}_t>2\sum_{i=1}^{j-1}\delta^{(i)}_t$ over the nonempty
+finite set $W_n$ yields $d^{(j)}_n>2\sum_{i=1}^{j-1}d^{(i)}_n$, while for $j=m+1$ positivity of $u_n\in\mathbb{N}_+$
+gives $d^{(m+1)}_n=u_n+2\sum_{i=1}^m d^{(i)}_n>2\sum_{i=1}^m d^{(i)}_n$.
+
+To verify~\textup{(b)}, let \phantomsection\label{def:etab}$\tilde{\eta}=(\eta_1,\dots,\eta_m,\eta_{m+1})\in\{-1,0,1\}^{m+1}\setminus\{0\}$
+have last nonzero coordinate $+1$, and set $\eta:=(\eta_1,\dots,\eta_m)$. Note that $s^{(\tilde{\eta})}_n>0$
+directly by~\textup{(a)} (and also automatically from~\textup{(b)} since $B\subseteq\mathbb{N}_+$). There are two cases:
+\begin{itemize}
+\item If $\eta_{m+1}=0$, then $\eta\in\{-1,0,1\}^m\setminus\{0\}$ has last nonzero coordinate $+1$. Writing
+\phantomsection\label{def:stilde}$\tilde{s}^{(\eta)}_t:=\sum_{i=1}^m\eta_i\delta^{(i)}_t$, we have
+$s^{(\tilde{\eta})}_n=\sum_{t\in W_n}\tilde{s}^{(\eta)}_t$. Because the finite sets $(W_n)_{n\ge0}$ are pairwise
+disjoint and nonempty, every finite nonempty sum $\sum_{n\in F}s^{(\tilde{\eta})}_n=\sum_{t\in\bigcup_{n\in F}W_n}\tilde{s}^{(\eta)}_t$
+lies in $\FS((\tilde{s}^{(\eta)}_t)_{t\ge0})\subseteq B$ by the induction hypothesis.
+\item If $\eta_{m+1}=+1$, then for every $n\ge0$,
+\[
+  s^{(\tilde{\eta})}_n\ =\ d^{(m+1)}_n+\sum_{i=1}^m\eta_i d^{(i)}_n
+  \ =\ u_n+\sum_{i=1}^m(\eta_i+2)\,d^{(i)}_n
+  \ =\ u_n+\sum_{t\in W_n}z^{(\eta)}_t.
+\]
+Hence $\FS((s^{(\tilde{\eta})}_n)_{n\ge0})\subseteq B$ directly by~\eqref{eq:CST}.
+\end{itemize}
+This completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:cubes}]
+Let $c\colon[\mathbb{Z}]^2\to\{1,\dots,r\}$ be a $\mathbb{Z}$-invariant coloring. Define the induced coloring
+\phantomsection\label{def:chi}$\chi\colon\mathbb{N}_+\to\{1,\dots,r\}$ by $\chi(d):=c(\{0,d\})$, so that
+$c(\{x,y\})=\chi(y-x)$ whenever $x<y$ in $\mathbb{Z}$. Fix a minimal idempotent $p\in\beta\mathbb{N}_+$. Since
+$\mathbb{N}_+=\bigsqcup_{i=1}^r\chi^{-1}(i)$ and $p$ is an ultrafilter, there is a unique color
+\phantomsection\label{def:i0}$i_0\in\{1,\dots,r\}$ such that \phantomsection\label{def:C0}$C_0:=\chi^{-1}(i_0)\in p$.
+Then $C_0$ is central, and $C_0^*=\{n\in C_0:C_0-n\in p\}\in p$ satisfies $C_0^*-n\in p$ for every $n\in C_0^*$.
+
+Following the $C^*$-attachment recursion of~\cite[Theorems~6.2 and~6.5]{CGFR26}, we construct an increasing chain of
+finite subsets \phantomsection\label{def:Em}$E_m\subset\mathbb{Z}$ ($m\ge0$, with $E_0\subset E_1\subset E_2\subset\cdots$)
+such that for every $m\ge0$:
+\begin{enumerate}
+\item[\textup{(1)}] $D^+(E_m)\subseteq C_0^*$;
+\item[\textup{(2)}] for $m\ge1$, $E_m=E_{m-1}\cup Q_m$, where $Q_m$ is a binary subset-sum $m$-cube of the
+form~\eqref{eq:Qm} with strongly superincreasing steps ($d^{(m)}_j>2\sum_{i=1}^{j-1}d^{(m)}_i$) and
+$\min Q_m>\max E_{m-1}$.
+\end{enumerate}
+For $m=0$, pick any \phantomsection\label{def:d0}$d_0\in C_0^*$ and set $E_0:=\{0,d_0\}$, so $D^+(E_0)=\{d_0\}\subseteq C_0^*$. Now assume $m\ge1$
+and $E_{m-1}$ has been constructed with $D^+(E_{m-1})\subseteq C_0^*$. Let \phantomsection\label{def:bm}$b:=\max E_{m-1}$.
+For every $y\in E_{m-1}\setminus\{b\}$, we have $b-y\in D^+(E_{m-1})\subseteq C_0^*$, whence $C_0^*-(b-y)\in p$.
+Consequently, the finite intersection
+\begin{equation}\label{eq:Cm}
+  C_m\ :=\ C_0^*\ \cap\ \bigcap_{y\in E_{m-1}\setminus\{b\}}\bigl(C_0^*-(b-y)\bigr)
+\end{equation}
+belongs to $p$ and is therefore central. Apply \cref{lem:signedcubes} in dimension $m+1$ to $C_m$ to obtain strongly
+superincreasing positive integers $d_1,\dots,d_m,d_{m+1}\in\mathbb{N}_+$ ($d_j>2\sum_{i=1}^{j-1}d_i$) such that every
+signed sum $\sum_{i=1}^{m+1}\eta_i d_i$ with $\eta\in\{-1,0,1\}^{m+1}\setminus\{0\}$ and last nonzero coordinate $+1$
+lies in $C_m$. Define $a_m:=b+d_{m+1}$,
+\[
+  Q_m\ :=\ \Bigl\{b+d_{m+1}+\sum_{i\in I}d_i : I\subseteq\{1,\dots,m\}\Bigr\},
+  \qquad\text{and}\qquad E_m\ :=\ E_{m-1}\cup Q_m.
+\]
+Superincreasingness ($d_j>\sum_{i=1}^{j-1}d_i$) makes $I\mapsto\sum_{i\in I}d_i$ injective on
+$\mathcal{P}(\{1,\dots,m\})$, so $|Q_m|=2^m$ and $\min Q_m=b+d_{m+1}>b=\max E_{m-1}$. We verify
+$D^+(E_m)\subseteq C_0^*$ by checking all three types of positive differences in $E_m$:
+\begin{itemize}
+\item \emph{Within $E_{m-1}$:} $D^+(E_{m-1})\subseteq C_0^*$ by the induction hypothesis.
+\item \emph{Within $Q_m$:} take distinct \phantomsection\label{def:Jset}$I,J\subseteq\{1,\dots,m\}$ with $\sum_{i\in J}d_i>\sum_{i\in I}d_i$, and
+consider the vector $\eta=(\eta_1,\dots,\eta_m,0)\in\{-1,0,1\}^{m+1}$ with entries
+\phantomsection\label{def:ind}$\eta_i=\mathbf{1}_{i\in J}-\mathbf{1}_{i\in I}$ for $1\le i\le m$. If \phantomsection\label{def:ellmax}$\ell$ is the largest index with
+$\eta_\ell\neq0$, then $\eta_\ell=-1$ would imply
+\[
+  \sum_{i\in J}d_i-\sum_{i\in I}d_i\ \le\ -d_\ell+\sum_{i=1}^{\ell-1}d_i\ <\ 0,
+\]
+a contradiction. Thus $\eta_\ell=+1$, and therefore
+$\sum_{i\in J}d_i-\sum_{i\in I}d_i=\sum_{i=1}^m\eta_i d_i\in C_m\subseteq C_0^*$.
+\item \emph{Cross-differences $q-y$ ($q\in Q_m$, $y\in E_{m-1}$):} for \phantomsection\label{def:qcube}$q=b+d_{m+1}+\sum_{i\in I}d_i$, because
+the indicator vector $(\mathbf{1}_{1\in I},\dots,\mathbf{1}_{m\in I},+1)\in\{-1,0,1\}^{m+1}$ has last nonzero
+coordinate $+1$, we obtain $q-b=d_{m+1}+\sum_{i\in I}d_i\in C_m$. If $y=b$, then $q-y=q-b\in C_m\subseteq C_0^*$. If
+$y\in E_{m-1}\setminus\{b\}$, then $q-b\in C_m\subseteq C_0^*-(b-y)$ by~\eqref{eq:Cm}, giving
+$q-y=(b-y)+(q-b)\in C_0^*$.
+\end{itemize}
+This preserves both~\textup{(1)} and~\textup{(2)}. Set \phantomsection\label{def:Eunion}$E:=\bigcup_{m=0}^{\infty}E_m$.
+Then $D^+(E)=\bigcup_{m=0}^{\infty}D^+(E_m)\subseteq C_0^*\subseteq C_0=\chi^{-1}(i_0)$, so $[E]^2$ is
+$c$-monochromatic in color $i_0$, and $E$ contains the $2^m$-element strongly superincreasing binary cube $Q_m$ for
+every $m\ge1$.
+
+Finally, we show that $E\notin\mathcal{I}_{k\thin}$ for every integer $k\ge1$. Fix any integers $k\ge1$ and $t\ge1$,
+and suppose for contradiction that $E\subseteq\bigcup_{j=1}^t A_j$ where each $A_j\subseteq\mathbb{Z}$ is $k$-thin.
+For each $m\ge1$, by the pigeonhole principle applied to $Q_m\subseteq E$, there is an index $j$ such that
+\phantomsection\label{def:Ss}$S:=Q_m\cap A_j$ satisfies $s:=|S|\ge 2^m/t$. Since $S\subseteq A_j$ is $k$-thin, each
+positive difference $d\in D^+(Q_m)$ can arise as $y-x=d$ for at most $k$ pairs $\{x,y\}\in[S]^2$. On the other hand,
+every positive difference in $Q_m$ is of the form $\sum_{i=1}^m\eta_i d^{(m)}_i$ with
+$\eta\in\{-1,0,1\}^m\setminus\{0\}$ having last nonzero coordinate $+1$; because $\eta$ and $-\eta$ pair up the
+$3^m-1$ nonzero vectors in $\{-1,0,1\}^m$, we have $|D^+(Q_m)|\le(3^m-1)/2$ (note that equality holds whenever
+$d^{(m)}_j>2\sum_{i=1}^{j-1}d^{(m)}_i$, whereas mere superincreasingness $d^{(m)}_j>\sum_{i=1}^{j-1}d^{(m)}_i$ can
+yield strict inequality, e.g., $d=(1,2)$ gives $D^+(Q_2)=\{1,2,3\}$ of size $3<4$). Double-counting ordered pairs
+$x<y$ in $S$ yields
+\begin{equation}\label{eq:doublecount}
+  \binom{s}{2}\ \le\ k\,|D^+(Q_m)|\ \le\ k\,\frac{3^m-1}{2},
+\end{equation}
+that is, $s(s-1)\le k(3^m-1)$. Substituting $s\ge 2^m/t$ gives
+\[
+  \frac{2^m}{t}\Bigl(\frac{2^m}{t}-1\Bigr)\ \le\ k(3^m-1)\ <\ k\,3^m,
+  \qquad\text{so}\qquad \Bigl(\frac{4}{3}\Bigr)^m - t\Bigl(\frac{2}{3}\Bigr)^m\ <\ k\,t^2.
+\]
+Since $(4/3)^m\to\infty$ and $(2/3)^m\to0$ as $m\to\infty$, this inequality fails for all sufficiently large $m$, a
+contradiction. Hence $E\in\mathcal{I}_{k\thin}^+$ for every $k\ge1$ simultaneously.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:sharp}]
+For~\textup{(i)}, $c_{\mathrm{ap}}(\{x,y\})=v_2(|y-x|)\bmod 2$ depends only on $|y-x|$ and is therefore
+$\mathbb{Z}$-invariant (this is the doubling instance of~\cite[Proposition~3.1]{PP18}, where $v_2(n)$ is defined at
+the start of \cref{sec:selective}). If $\{a,a+d,a+2d\}\subset\mathbb{Z}$ is any $3$-term arithmetic progression with
+step \phantomsection\label{def:dap}$d\ge1$, then $v_2(2d)=v_2(d)+1$, so $c_{\mathrm{ap}}(\{a,a+d\})\neq c_{\mathrm{ap}}(\{a,a+2d\})$. Thus no
+$c_{\mathrm{ap}}$-monochromatic subset of $\mathbb{Z}$ contains a $3$-term arithmetic progression, proving
+$\mathbb{Z}\not\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{W}^+)_2^2$.
+
+For~\textup{(ii)}, the upper bound $|D^+(Q_m)|\le(3^m-1)/2$ in~\eqref{eq:doublecount} uses only
+$d^{(m)}_j>\sum_{i=1}^{j-1}d^{(m)}_i$ (ensuring that the last nonzero coordinate of $\eta$ for a positive difference
+is $+1$), so~\eqref{eq:kthinbound} holds for every superincreasing $m$-cube $Q_m$. For $k=1$ and $m=1$,
+$Q_1=\{a_1,a_1+d_1\}$ is $1$-thin of size $s=2$, attaining equality $s(s-1)=2=3^1-1$. For $k=1$ and $m=2$, solving
+$s(s-1)\le 3^2-1=8$ over integers gives $s\le 3$, and the $3$-element subset $S=\{a_2,a_2+d_1,a_2+d_1+d_2\}\subset Q_2$
+has distinct positive differences $d_1<d_2<d_1+d_2$, so $S$ is $1$-thin of size $s=3$ (attaining the integer bound
+$s=3$ with $s(s-1)=6<8$). Meanwhile, the full $4$-element cube $Q_2=\{a_2,a_2+d_1,a_2+d_2,a_2+d_1+d_2\}$ repeats both
+$d_1$ and $d_2$ and is therefore not $1$-thin (in fact, when $d_2=2d_1$, $Q_2$ is $3$-thin).
+\end{proof}
+
+\section{Proof of \texorpdfstring{\cref{thm:selective}}{Theorem 3} and \texorpdfstring{\cref{cor:groups}}{Corollary 4}}\label{sec:selective}
+
+For every positive integer $n\in\mathbb{N}_+$, write \phantomsection\label{def:v2}$v_2(n):=\max\{k\in\mathbb{N}_0:2^k\mid n\}$
+for its $2$-adic valuation (denoted \phantomsection\label{def:lambda}$\lambda(n)$ in~\cite{CGFR26}), and \phantomsection\label{def:odd}$\odd(n):=n/2^{v_2(n)}$ for its odd part.
+Recall the elementary ultrametric property: for $a,b\in\mathbb{Z}\setminus\{0\}$ with $a+b\neq0$,
+$v_2(a+b)\ge\min\{v_2(a),v_2(b)\}$, with equality whenever $v_2(a)\neq v_2(b)$.
+
+We first record the $2$-adic convergence lemma forced by a single four-color $\mathbb{Z}$-invariant valuation coloring;
+parts~\textup{(i)}--\textup{(ii)} follow~\cite[Lemma~4.5(1),(3)]{CGFR26} by the same minimal-index argument and are
+included for completeness, while parts~\textup{(iii)}--\textup{(iv)} extract the coherent residues and finite proximity
+valuation used in Step~2 of \cref{thm:selective}.
+
+\begin{lemma}[$2$-adic convergence and proximity valuation]\label{lem:2adic}
+Let \phantomsection\label{def:X0}$X_0=\{x_0<x_1<x_2<\dots\}\subseteq\mathbb{N}_+$ be an infinite set such that
+\begin{equation}\label{eq:noeqv2}
+  v_2(b-a)\ \neq\ v_2(c-b)\qquad\text{for all }a<b<c\text{ in }X_0.
+\end{equation}
+Then:
+\begin{enumerate}
+\item[\textup{(i)}] For all $0\le i<j$, the finite sequence $(v_2(x_{t+1}-x_t))_{t=i}^{j-1}$ attains its minimum at a
+unique index \phantomsection\label{def:tlem6}$t^*\in\{i,\dots,j-1\}$, and $v_2(x_j-x_i)=\min_{i\le t<j}v_2(x_{t+1}-x_t)$.
+\item[\textup{(ii)}] $\lim_{t\to\infty}v_2(x_{t+1}-x_t)=\infty$.
+\item[\textup{(iii)}] For each integer $m\ge1$, there exist a unique residue
+\phantomsection\label{def:rm}$r_m\in\{0,1,\dots,2^m-1\}$ and an index $n_m\in\mathbb{N}_0$ such that
+$x_n\equiv r_m\pmod{2^m}$ for all $n\ge n_m$; moreover, $r_{m+1}\equiv r_m\pmod{2^m}$ for all $m\ge1$, and at most one
+element of $X_0$ satisfies $x\equiv r_m\pmod{2^m}$ for every $m\ge1$.
+\item[\textup{(iv)}] Let \phantomsection\label{def:X0p}$X_0'\subseteq X_0$ be obtained by removing that at most one
+common congruence element (if it belongs to $X_0$), and set $r_0:=0$. Then for every $x\in X_0'$ the integer
+\begin{equation}\label{eq:ex}
+  e(x)\ :=\ \max\bigl\{m\in\mathbb{N}_0 : x\equiv r_m\pmod{2^m}\bigr\}
+\end{equation}
+is well-defined and finite. Furthermore:
+  \begin{enumerate}
+  \item[\textup{(a)}] for every $M\in\mathbb{N}_0$, the sublevel set $\{x\in X_0':e(x)<M\}$ is finite;
+  \item[\textup{(b)}] for all $x,y\in X_0'$ with $e(x)<e(y)$, we have $v_2(|y-x|)=e(x)$;
+  \item[\textup{(c)}] for all distinct $x,y\in X_0'$ with $e(x),e(y)\ge M$, we have $v_2(|y-x|)\ge M$.
+  \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~\textup{(i)}, we induct on $j-i\ge1$. The base case $j-i=1$ is immediate. Suppose $j-i\ge2$ and the claim holds for
+$(i,j-1)$. By~\eqref{eq:noeqv2} applied to $x_i<x_{j-1}<x_j$, we have $v_2(x_{j-1}-x_i)\neq v_2(x_j-x_{j-1})$. By the
+ultrametric equality,
+\[
+  v_2(x_j-x_i)\ =\ v_2\bigl((x_j-x_{j-1})+(x_{j-1}-x_i)\bigr)\ =\ \min\bigl\{v_2(x_j-x_{j-1}),\,v_2(x_{j-1}-x_i)\bigr\},
+\]
+and the two quantities inside the minimum are distinct. By the induction hypothesis, $v_2(x_{j-1}-x_i)$ equals the
+unique minimum of $(v_2(x_{t+1}-x_t))_{t=i}^{j-2}$, so the minimum over $i\le t\le j-1$ is again uniquely attained and
+equals $v_2(x_j-x_i)$.
+
+For~\textup{(ii)}, we prove by induction on $k\in\mathbb{N}_0$ that $\{t\in\mathbb{N}_0:v_2(x_{t+1}-x_t)\le k\}$ is
+finite. Assume the claim holds for all $k'<k$ (vacuously for $k=0$), so there exists
+\phantomsection\label{def:Nk}$N_k\in\mathbb{N}_0$ such that
+$v_2(x_{t+1}-x_t)\ge k$ for all $t\ge N_k$. Suppose for contradiction that there exist two indices $N_k\le i<j$ with
+$v_2(x_{i+1}-x_i)=v_2(x_{j+1}-x_j)=k$, chosen with $j-i$ minimal. Then $v_2(x_{t+1}-x_t)>k$ for all $i<t<j$, so
+part~\textup{(i)} gives $v_2(x_j-x_i)=k=v_2(x_{j+1}-x_j)$, contradicting~\eqref{eq:noeqv2} for $x_i<x_j<x_{j+1}$. Thus
+at most one index $t\ge N_k$ satisfies $v_2(x_{t+1}-x_t)=k$, completing the induction.
+
+For~\textup{(iii)}, given $m\ge1$, part~\textup{(ii)} provides $n_m\in\mathbb{N}_0$ such that
+$v_2(x_{t+1}-x_t)\ge m$ for all $t\ge n_m$. Then $2^m\mid(x_n-x_{n_m})$ for every $n\ge n_m$, so $x_n$ is eventually
+constant modulo $2^m$ at a unique residue $r_m\in\{0,\dots,2^m-1\}$. For $n\ge\max\{n_m,n_{m+1}\}$,
+$r_{m+1}\equiv x_n\equiv r_m\pmod{2^m}$. If two integers $x,y\in X_0$ both satisfied $x\equiv r_m\equiv y\pmod{2^m}$
+for all $m\ge1$, then $2^m\mid(y-x)$ for every $m\ge1$, forcing $x=y$.
+
+For~\textup{(iv)}, every $x\in X_0'$ satisfies $x\equiv r_0\pmod{2^0}$ (since $2^0=1$ divides every integer) and fails
+$x\equiv r_m\pmod{2^m}$ for some $m\ge1$ by definition of $X_0'$; since $r_{m+1}\equiv r_m\pmod{2^m}$, the set
+$\{m\in\mathbb{N}_0:x\equiv r_m\pmod{2^m}\}$ is a finite initial segment $\{0,1,\dots,e(x)\}$. Clause~\textup{(a)}
+follows immediately because $\{x\in X_0':e(x)<M\}$ is empty when $M=0$ and is contained in $\{x_0,\dots,x_{n_M-1}\}$
+when $M\ge1$. For clause~\textup{(b)}, put $k:=e(x)<e(y)$. Then $x\equiv r_k\pmod{2^k}$ and
+$y\equiv r_{e(y)}\equiv r_k\pmod{2^k}$, so $2^k\mid(y-x)$; meanwhile $y\equiv r_{e(y)}\equiv r_{k+1}\pmod{2^{k+1}}$
+(as $e(y)\ge k+1$) while $x\not\equiv r_{k+1}\pmod{2^{k+1}}$, so $2^{k+1}\nmid(y-x)$, giving $v_2(|y-x|)=k=e(x)$.
+Finally, for~\textup{(c)}, $e(x),e(y)\ge M$ implies $x\equiv r_M\equiv y\pmod{2^M}$, so $v_2(|y-x|)\ge M$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:selective}]
+Let $u$ be a nonprincipal $\mathbb{Z}$-Ramsey ultrafilter on $\mathbb{Z}$. Since
+$\mathbb{Z}=\mathbb{N}_+\sqcup\{0\}\sqcup(-\mathbb{N}_+)$ and $\{0\}\notin u$, either $\mathbb{N}_+\in u$ or
+$-\mathbb{N}_+\in u$. Replacing $u$ by \phantomsection\label{def:negu}$-u=\{-A:A\in u\}$ if necessary (which preserves $\mathbb{Z}$-invariance of pair
+colorings, $1$-thinness, and selectivity because $|(-y)-(-x)|=|y-x|$), we assume without loss of generality that
+$\mathbb{N}_+\in u$.
+
+\medskip
+\noindent\emph{Step~1: Extracting a $2$-adically convergent member $X_0'\in u$.}
+Following~\cite[Lemma~4.4]{CGFR26}, define the $\mathbb{Z}$-invariant $4$-coloring
+\phantomsection\label{def:c1}$c_1\colon[\mathbb{Z}]^2\to\{0,1\}^2$ by
+\begin{equation}\label{eq:c1}
+  c_1(\{x,y\})\ :=\ \Bigl(v_2(|y-x|)\bmod 2,\ \frac{(\odd(|y-x|)\bmod 4)-1}{2}\Bigr).
+\end{equation}
+Since $u$ is $\mathbb{Z}$-Ramsey (hence homogeneous for finite $\mathbb{Z}$-invariant colorings) and
+$\mathbb{N}_+\in u$, there exists $X_0\in u$ with $X_0\subseteq\mathbb{N}_+$ such that $[X_0]^2$ is $c_1$-monochromatic.
+We verify condition~\eqref{eq:noeqv2} as in~\cite[Lemma~4.4]{CGFR26}: if $a<b<c$ in $X_0$ satisfied
+$v_2(b-a)=v_2(c-b)=k$, then writing \phantomsection\label{def:q12}$b-a=2^k q_1$ and $c-b=2^k q_2$ with $q_1,q_2$ odd, $c_1$-monochromaticity forces
+$q_1\equiv q_2\pmod 4$, hence $q_1+q_2\equiv 2\pmod 4$ and $v_2(c-a)=v_2(2^k(q_1+q_2))=k+1$, giving
+$v_2(c-a)\not\equiv v_2(b-a)\pmod 2$, a contradiction. Applying \cref{lem:2adic} to $X_0$, we obtain the coherent
+residues $(r_m)_{m\ge0}$, the set $X_0'\in u$ (since $|X_0\setminus X_0'|\le1$ and $u$ is nonprincipal), and the
+finite proximity valuation $e\colon X_0'\to\mathbb{N}_0$.
+
+\medskip
+\noindent\emph{Step~2: Recursive block decomposition and valuation windows.}
+\leavevmode\phantomsection\label{def:Ms}%
+Define a strictly increasing sequence $0=M_0<M_1<M_2<\dots$ of nonnegative integers recursively as follows. Given
+$M_s$, set
+\[
+  F_s\ :=\ \bigl\{x\in X_0' : e(x)<M_s\bigr\},
+\]
+which is finite by \cref{lem:2adic}\textup{(iv)(a)} (with $F_0=\emptyset$). Define the finite parameters
+\begin{align*}
+  V_s\ &:=\ \max\bigl(\{M_s\}\cup\{v_2(|y-x|) : x,y\in F_s,\ x\neq y\}\bigr),\\
+  R_s\ &:=\ \max\bigl(\{0\}\cup\{|y-x| : x,y\in F_s\}\bigr),\qquad
+  U_s\ :=\ \max\bigl(\{0\}\cup F_s\bigr),\\
+  L_s\ &:=\ \bigl\{y\in X_0' : y\le U_s+R_s\bigr\}.
+\end{align*}
+Because $X_0'\subseteq\mathbb{N}_+$, the set $L_s$ is finite. Set
+\begin{equation}\label{eq:Mnext}
+  M_{s+1}\ :=\ 1+\max\bigl(\{V_s\}\cup\{e(y) : y\in L_s\}\bigr)\ >\ M_s.
+\end{equation}
+For each $s\ge0$, let \phantomsection\label{def:Is}$I_s:=F_{s+1}\setminus F_s=\{x\in X_0':M_s\le e(x)<M_{s+1}\}$.
+Because $M_0=0$ and $M_s\to\infty$, the finite sets $(I_s)_{s\ge0}$ partition $X_0'$. Partition
+$X_0'=(\bigsqcup_{j\ge0}I_{2j})\sqcup(\bigsqcup_{j\ge0}I_{2j+1})$; since $u$ is an ultrafilter, there exists a unique
+parity \phantomsection\label{def:eps}$\varepsilon\in\{0,1\}$ such that
+\[
+  X_1\ :=\ \bigsqcup_{j=0}^{\infty} J_j\ \in\ u,\qquad\text{where }s_j:=2j+\varepsilon\text{ and }J_j:=I_{s_j}.
+\]
+Notice that $s_{j+1}=s_j+2$, so the half-open valuation windows $[M_{s_j},M_{s_{j+1}})$ ($j\ge0$) are pairwise
+disjoint. We check the valuation and gap bounds for every pair of distinct elements of $X_1$:
+\begin{itemize}
+\item \emph{Case~A (within-block pair $x,y\in J_j$, $x\neq y$).}
+Since $x,y\in J_j=F_{s_j+1}\setminus F_{s_j}$, we have $e(x),e(y)\ge M_{s_j}$, so $v_2(|y-x|)\ge M_{s_j}$ by
+\cref{lem:2adic}\textup{(iv)(c)}. Moreover, $x,y\in F_{s_j+1}$ gives both
+$v_2(|y-x|)\le V_{s_j+1}<M_{s_j+2}=M_{s_{j+1}}$ by~\eqref{eq:Mnext} and $|y-x|\le R_{s_j+1}$. Thus
+\[
+  v_2(|y-x|)\in[M_{s_j},M_{s_{j+1}})\qquad\text{and}\qquad |y-x|\le R_{s_j+1}.
+\]
+\item \emph{Case~B (cross-block pair $x\in J_j$, \phantomsection\label{def:Jell}$y\in J_\ell$ with $j<\ell$).}
+Here $s_\ell\ge s_j+2$, so $e(x)<M_{s_j+1}<M_{s_j+2}\le M_{s_\ell}\le e(y)$. By \cref{lem:2adic}\textup{(iv)(b)},
+\[
+  v_2(|y-x|)\ =\ e(x)\ \in\ [M_{s_j},M_{s_j+1})\ \subset\ [M_{s_j},M_{s_{j+1}}).
+\]
+Furthermore, $e(y)\ge M_{s_j+2}>\max\{e(w):w\in L_{s_j+1}\}$ by~\eqref{eq:Mnext}, so $y\notin L_{s_j+1}$, which means
+$y>U_{s_j+1}+R_{s_j+1}$. Since $x\in J_j\subseteq F_{s_j+1}$, we have $x\le U_{s_j+1}$, and therefore
+\[
+  y-x\ >\ (U_{s_j+1}+R_{s_j+1})-U_{s_j+1}\ =\ R_{s_j+1}.
+\]
+In particular, $y>x$ automatically and $|y-x|=y-x>R_{s_j+1}$.
+\end{itemize}
+
+\medskip
+\noindent\emph{Step~3: Extracting a $1$-thin member $Y\in u$.}
+Define the $\mathbb{Z}$-invariant $2$-coloring \phantomsection\label{def:c2}$c_2\colon[\mathbb{Z}]^2\to\{0,1\}$ by
+\begin{equation}\label{eq:c2}
+  c_2(\{a,b\})\ :=\ \begin{cases}
+    0 & \text{if there exists }j\ge0\text{ such that }v_2(|b-a|)\in[M_{s_j},M_{s_{j+1}})\text{ and }|b-a|\le R_{s_j+1},\\
+    1 & \text{otherwise.}
+  \end{cases}
+\end{equation}
+Because the intervals $[M_{s_j},M_{s_{j+1}})$ are pairwise disjoint, every within-block pair in $X_1$ receives color~$0$
+by Case~A, while every cross-block pair in $X_1$ falls into the unique window $[M_{s_j},M_{s_{j+1}})$ with
+$|y-x|>R_{s_j+1}$ and therefore receives color~$1$ by Case~B. Since $u$ is $\mathbb{Z}$-Ramsey and $X_1\in u$, there
+exists \phantomsection\label{def:Y}$Y\in u$ with $Y\subseteq X_1$ such that $[Y]^2$ is $c_2$-monochromatic. If $[Y]^2$
+had color~$0$, then $Y$ could contain no cross-block pair, so $Y\subseteq J_j$ for a single $j$, contradicting that $Y$
+is infinite (as $u$ is nonprincipal) while each $J_j$ is finite. Hence $[Y]^2$ has color~$1$, which means $Y$ contains
+no within-block pair, i.e., $|Y\cap J_j|\le 1$ for every $j\ge0$.
+
+We claim that $Y$ is $1$-thin. Suppose $x,y,x',y'\in Y$ satisfy $x<y$, $x'<y'$, and $y-x=y'-x'$. Take the unique
+indices $j,\ell,j',\ell'\ge0$ with $x\in J_j$, $y\in J_\ell$, $x'\in J_{j'}$, and $y'\in J_{\ell'}$. Since
+$|Y\cap J_m|\le1$ for all $m$, we have $j\neq\ell$ and $j'\neq\ell'$; by Case~B, $\ell<j$ would force $x>y$, so
+$j<\ell$ and similarly $j'<\ell'$. Again by Case~B,
+\[
+  v_2(y-x)\ =\ e(x)\ \in\ [M_{s_j},M_{s_j+1})\qquad\text{and}\qquad
+  v_2(y'-x')\ =\ e(x')\ \in\ [M_{s_{j'}},M_{s_{j'}+1}).
+\]
+Since $y-x=y'-x'$, the disjointness of the intervals $[M_{s_m},M_{s_m+1})$ forces $j=j'$. Because $|Y\cap J_j|\le1$,
+this yields $x=x'$, and hence $y=x+(y-x)=x'+(y'-x')=y'$. Thus every positive integer $d\in\mathbb{N}_+$ is achieved as
+$y-x$ by at most one pair $\{x,y\}\in[Y]^2$, i.e., $|(Y+d)\cap Y|\le1$ for all $d\in\mathbb{Z}\setminus\{0\}$. So
+$Y\in u$ is $1$-thin.
+
+\medskip
+\noindent\emph{Step~4: Deduction of selectivity and higher-tuple equivalence.}
+For completeness, we recall the short deduction of selectivity from $1$-thinness~\cite[Theorem~5.7]{PP15},~\cite[Theorem~2.6]{PP17}.
+Let $f\colon[\mathbb{Z}]^2\to\{0,1\}$ be any pair coloring. Because $Y$ is $1$-thin, for each $d\in\mathbb{N}_+$ there
+is at most one pair $\{x,y\}\in[Y]^2$ with $|y-x|=d$. Define \phantomsection\label{def:cf}$c_f\colon[\mathbb{Z}]^2\to\{0,1\}$
+by setting $c_f(\{a,b\}):=f(\{x,y\})$ if there exists (necessarily unique) $\{x,y\}\in[Y]^2$ with $|b-a|=|y-x|$, and
+$c_f(\{a,b\}):=0$ otherwise. Then $c_f$ depends only on $|b-a|$ and is therefore $\mathbb{Z}$-invariant. Picking
+$H\in u$ with $[H]^2$ $c_f$-monochromatic, the set $H\cap Y\in u$ is $f$-monochromatic because
+$f(\{x,y\})=c_f(\{x,y\})$ on $[Y]^2$. Thus $u$ is selective.
+
+For the final equivalence ($n\ge2$), every selective ultrafilter is homogeneous for arbitrary $n$-tuple colorings by
+Kunen's theorem~\cite[Theorem~4.9]{Boo70} and hence $(\mathbb{Z},n)$-Ramsey. Conversely, if $u$ is $(\mathbb{Z},n)$-Ramsey
+with $n\ge2$ (assuming $\mathbb{N}_+\in u$ as above; cf.~\cite[Section~2]{CGFR26}), then given any $\mathbb{Z}$-invariant
+pair coloring $c\colon[\mathbb{Z}]^2\to\{0,1\}$, define a $\mathbb{Z}$-invariant $n$-coloring
+\phantomsection\label{def:cn}$c^{(n)}\colon[\mathbb{Z}]^n\to\{0,1\}$ by \phantomsection\label{def:ztuple}$c^{(n)}(\{z_1<\dots<z_n\}):=c(\{z_1,z_2\})$.
+If $H\in u$ with $H\subseteq\mathbb{N}_+$ has $[H]^n$ $c^{(n)}$-monochromatic, then because $H\subseteq\mathbb{N}_+$ is
+infinite (hence unbounded above), every pair $\{x<y\}\in[H]^2$ extends to an $n$-tuple
+$\{x<y<z_3<\dots<z_n\}\subseteq H$, forcing $[H]^2$ to be $c$-monochromatic. Thus $u$ is $\mathbb{Z}$-Ramsey and
+therefore selective.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:groups}]
+For~\textup{(i)}, let $\varphi\colon G\to\mathbb{Z}$ be a homomorphism with $\varphi(u)$ nonprincipal. Define the
+kernel coloring \phantomsection\label{def:c0}$c_0\colon[G]^2\to\{0,1\}$ by $c_0(\{x,y\}):=1$ if $\varphi(x^{-1}y)=0$
+(equivalently $\varphi(x)=\varphi(y)$) and $0$ otherwise. For every $g\in G$, $(gx)^{-1}(gy)=x^{-1}y$, so $c_0$ is
+left-$G$-invariant. Since $u$ is $G$-Ramsey, there exists \phantomsection\label{def:H01}$H_0\in u$ with $[H_0]^2$
+$c_0$-monochromatic. Color~$1$ is impossible because $\varphi$ would then be constant on $H_0$, making $\varphi(u)$
+principal. Hence $[H_0]^2$ has color~$0$, so $\varphi\restriction_{H_0}\colon H_0\to\mathbb{Z}$ is injective.
+
+Next, we verify that $\varphi(u)$ is $\mathbb{Z}$-Ramsey. Given any $\mathbb{Z}$-invariant $2$-coloring
+$c\colon[\mathbb{Z}]^2\to\{0,1\}$, define \phantomsection\label{def:ctilde}$\tilde{c}\colon[G]^2\to\{0,1\}$ by
+\[
+  \tilde{c}(\{x,y\})\ :=\ \begin{cases}
+    c(\{\varphi(x),\varphi(y)\}) & \text{if }\varphi(x)\neq\varphi(y),\\
+    0 & \text{if }\varphi(x)=\varphi(y).
+  \end{cases}
+\]
+For every $g\in G$, we have $\varphi(gx)=\varphi(g)+\varphi(x)$ and $\varphi(gy)=\varphi(g)+\varphi(y)$, so
+$\tilde{c}(\{gx,gy\})=\tilde{c}(\{x,y\})$ by $\mathbb{Z}$-invariance of $c$. Thus $\tilde{c}$ is left-$G$-invariant,
+yielding \phantomsection\label{def:H1}$H_1\in u$ with $[H_1]^2$ $\tilde{c}$-monochromatic. Setting $H:=H_0\cap H_1\in u$, we have
+$\varphi(H)\in\varphi(u)$, and injectivity of $\varphi$ on $H$ implies that $[\varphi(H)]^2$ is $c$-monochromatic.
+Hence $\varphi(u)$ is a nonprincipal $\mathbb{Z}$-Ramsey ultrafilter on $\mathbb{Z}$, and is therefore selective by
+\cref{thm:selective}.
+
+To deduce that $u$ itself is selective, let $f\colon[G]^2\to\{0,1\}$ be any pair coloring. Because
+$\varphi\restriction_{H_0}\colon H_0\xrightarrow{\sim}\varphi(H_0)$ is a bijection, define
+\phantomsection\label{def:fprime}$f'\colon[\mathbb{Z}]^2\to\{0,1\}$ by $f'(\{\varphi(x),\varphi(y)\}):=f(\{x,y\})$ for
+$\{x,y\}\in[H_0]^2$ and $f'(\{a,b\}):=0$ otherwise. By selectivity of $\varphi(u)$, there exists $S\in\varphi(u)$ with
+$S\subseteq\varphi(H_0)$ such that $[S]^2$ is $f'$-monochromatic. Then $H_0\cap\varphi^{-1}(S)\in u$ is
+$f$-monochromatic, proving that $u$ is selective.
+
+For~\textup{(ii)}, first observe two elementary inheritance properties of $G$-Ramsey ultrafilters. First, for any
+$g\in G$, the left translate \phantomsection\label{def:transu}$g^{-1}u:=\{g^{-1}A:A\in u\}$ is again a nonprincipal $G$-Ramsey ultrafilter and is
+selective if and only if $u$ is selective (because left-$G$-invariance gives $c(\{g^{-1}x,g^{-1}y\})=c(\{x,y\})$ for
+every left-$G$-invariant coloring $c$ on $[G]^2$, while the bijection $x\mapsto g^{-1}x$ preserves arbitrary pair
+colorings). Second, if $K\le G$ is a subgroup with $K\in u$, then the
+restriction \phantomsection\label{def:uK}$u\restriction_K:=\{A\cap K:A\in u\}$ is a nonprincipal $K$-Ramsey ultrafilter on $K$: given any
+left-$K$-invariant coloring $c_K\colon[K]^2\to\{0,1\}$, define $c_G\colon[G]^2\to\{0,1\}$ by
+\[
+  c_G(\{x,y\})\ :=\ \begin{cases}
+    c_K(\{e_G,x^{-1}y\}) & \text{if }x^{-1}y\in K,\\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+Because $(gx)^{-1}(gy)=x^{-1}y$ for all $g\in G$, $c_G$ is left-$G$-invariant, and $c_G$ is symmetric and well-defined
+on all unordered pairs $\{x,y\}\in[G]^2$: indeed, if $k:=x^{-1}y\in K$, then $y^{-1}x=k^{-1}\in K$ and
+left-$K$-invariance of $c_K$ gives $c_K(\{e_G,y^{-1}x\})=c_K(\{e_G,k^{-1}\})=c_K(\{k,e_G\})=c_K(\{e_G,x^{-1}y\})$
+(while $x^{-1}y\notin K$ holds if and only if $y^{-1}x\notin K$). For any distinct $x,y\in K$, we have $x^{-1}y\in K$
+and $c_G(\{x,y\})=c_K(\{e_G,x^{-1}y\})=c_K(\{x,y\})$ by left-$K$-invariance of $c_K$. Hence
+any $c_G$-monochromatic $H\in u$ gives $H\cap K\in u\restriction_K$ that is $c_K$-monochromatic; moreover, $u$ is
+selective if and only if $u\restriction_K$ is selective.
+
+Now let $G$ be any infinite polycyclic-by-finite group. By definition, $G$ contains a finite-index polycyclic
+subgroup $K\le G$ possessing a finite subnormal series
+\phantomsection\label{def:Kchain}$\{e_G\}=K_0\trianglelefteq K_1\trianglelefteq\cdots\trianglelefteq K_\ell=K$ whose quotients $K_i/K_{i-1}$ are all
+cyclic (finite or infinite). Since $[G:K]<\infty$, some left coset $gK$ belongs to $u$; replacing $u$ by
+$(g^{-1}u)\restriction_K$, we obtain a nonprincipal $K_\ell$-Ramsey ultrafilter $u_\ell$ on $K_\ell$ whose selectivity
+is equivalent to that of $u$. Inductively from $i=\ell$ down to $i=1$, given a nonprincipal $K_i$-Ramsey ultrafilter
+\phantomsection\label{def:ui}$u_i$ on $K_i$, consider the quotient projection $\pi_i\colon K_i\to K_i/K_{i-1}$.
+\begin{itemize}
+\item If $K_i/K_{i-1}$ is finite, then $\pi_i(u_i)$ is principal at some coset $aK_{i-1}\in u_i$; setting
+\phantomsection\label{def:uim1}$u_{i-1}:=(a^{-1}u_i)\restriction_{K_{i-1}}$ gives a nonprincipal $K_{i-1}$-Ramsey ultrafilter with the same
+selectivity status.
+\item If $K_i/K_{i-1}\cong\mathbb{Z}$, then either $\pi_i(u_i)$ is nonprincipal (in which case $u_i$, and hence $u$,
+is selective by part~\textup{(i)} applied to $K_i$) or $\pi_i(u_i)$ is principal at some coset $aK_{i-1}\in u_i$, in
+which case $u_{i-1}:=(a^{-1}u_i)\restriction_{K_{i-1}}$ again descends to $K_{i-1}$.
+\end{itemize}
+Because $K_0=\{e_G\}$ is finite while every $u_i$ is nonprincipal, the descent cannot reach $i=0$. Therefore some step
+$i\in\{1,\dots,\ell\}$ has $K_i/K_{i-1}\cong\mathbb{Z}$ with nonprincipal pushforward $\pi_i(u_i)$, and $u$ is
+selective. Since every finitely generated abelian or nilpotent group is polycyclic, this covers all finitely generated
+infinite abelian and nilpotent groups.
+\end{proof}
+
+\begin{remark}[Standalone computational verification]\label{rem:verify}
+{\sloppy A standalone zero-dependency Python script \texttt{code/verify\_z\_ramsey.py} (saved output in
+\texttt{code/verify\_z\_ramsey.log}, runtime $\approx 1.96\,\mathrm{s}$) independently verifies the finite combinatorial
+mechanisms of all four results: (1)~exhaustive verification of~\eqref{eq:kthinbound} across all $65{,}812$ subsets of
+both powers-of-$3$ cubes $d_i=3^{i-1}$ ($Q_1,\dots,Q_4$, where $|D^+(Q_m)|=1,4,13,40=(3^m-1)/2$ and exact maximum
+$1$-thin subset sizes are $2,3,5,7$) and powers-of-$2$ cubes $d_i=2^{i-1}$ ($Q_m=\{0,\dots,2^m-1\}$, where
+$|D^+(Q_m)|=1,3,7,15<(3^m-1)/2$ for $m\ge2$ and exact maximum $1$-thin subset sizes are $2,3,4,5$), together with
+$100/100$ strongly superincreasing ($d_j>2\sum_{i<j}d_i$) cube-attachment stages into central multiples of integers
+and explicit threshold dimensions \phantomsection\label{def:m0}$m_0(k,t)$ defeating $t$-unions of $k$-thin sets;
+(2)~exhaustive check that all $62{,}250$ $3$-term arithmetic progressions in $\{1,\dots,500\}$ are non-monochromatic
+under $v_2(|y-x|)\bmod 2$ (\cref{prop:sharp}\textup{(i)}); (3)~exhaustive check of all $16{,}384$ ordered gap pairs in
+$\{1,\dots,128\}^2$ for~\eqref{eq:c1} ($2{,}732$ equal-color, equal-$v_2$ pairs all satisfying $v_2(g_1+g_2)=v_2(g_1)+1$)
+and of \cref{lem:2adic}\textup{(i)} across $500$ synthetic $c_1$-monochromatic sequences; (4)~full verification of the
+recursive block decomposition~\eqref{eq:Mnext}, separation coloring~\eqref{eq:c2}, $1$-thinness of every selector
+($61$ within-block pairs, $360$ cross-block pairs, and $3{,}072/3{,}072$ selectors for the integer $2$-adic limit $0$,
+plus $71$ within-block pairs, $436$ cross-block pairs, and $5{,}120/5{,}120$ selectors for the non-integer $2$-adic
+limit \phantomsection\label{def:Z2}$-1/3\in\mathbb{Z}_2$), and $1$-thin coding; and (5)~pullback injectivity across $119$ fibers of
+$\varphi(a,b)=2a-3b$ on $\mathbb{Z}^2$ plus left-invariant subgroup coloring extension across $1{,}980$ pairs ($72$
+inside $K_2$ matching $c_K$, $1{,}620$ cross-coset pairs with value $0$, and $5{,}940$ left-translation checks) on the
+discrete Heisenberg group \phantomsection\label{def:Heis}$\mathrm{Heis}_3(\mathbb{Z})$ (\cref{cor:groups}). None of the proofs relies on these
+computations.\par}
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item \emph{Nonprincipal $G$-Ramsey ultrafilters on torsion-free divisible groups.}
+\Cref{cor:groups} proves selectivity for every nonprincipal $G$-Ramsey ultrafilter admitting a homomorphism to
+$\mathbb{Z}$ with nonprincipal pushforward, and hence on every infinite polycyclic-by-finite group. On the other hand,
+for the countable Boolean group $B=\bigoplus_{\omega}\mathbb{Z}/2\mathbb{Z}$, a strongly summable ultrafilter, which
+exists consistently, is $B$-Ramsey yet nonselective~\cite[Remark~5.1]{PP15} (see also~\cite{Pro01,PP17,PP18}). Must every
+nonprincipal $G$-Ramsey ultrafilter on \phantomsection\label{def:Qrat}$(\mathbb{Q},+)$ (or more generally on a countable torsion-free abelian group
+without nontrivial homomorphisms to $\mathbb{Z}$) be selective? Our proof of \cref{cor:groups} stops at
+polycyclic-by-finite groups because $(\mathbb{Q},+)$ admits no nonzero homomorphism to $\mathbb{Z}$, while on
+$(\mathbb{Q},+)$ the $2$-adic valuation $v_2$ is unbounded below and lacks the well-founded sublevel sets $F_s$ used
+in Step~2 of \cref{thm:selective}.
+\item \emph{Characterization of invariant partition-regular tall $F_\sigma$-ideals.}
+\Cref{thm:cubes} establishes $\mathbb{Z}\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{I}^+)_r^2$ for every ideal
+$\mathcal{I}\subseteq\bigcup_{k\ge1}\mathcal{I}_{k\thin}$ (indeed, for every ideal no member of which contains
+strongly superincreasing binary cubes $Q_m$ of every dimension), whereas \cref{prop:sharp}\textup{(i)}
+(following~\cite[Proposition~3.1]{PP18}) rules out the van der Waerden ideal $\mathcal{W}$ already for $r=2$. Which
+tall $F_\sigma$-ideals $\mathcal{I}$ (represented via lower semicontinuous submeasures~\cite{Maz91}) satisfy
+$\mathbb{Z}\xrightarrow{\mathrm{left\text{-}inv.}}(\mathcal{I}^+)_2^2$, and does the $2$-color relation imply the
+$r$-color relation for every $r\ge3$? Our proof of \cref{thm:cubes} stops at ideals defeated by binary subset-sum
+cubes, because the $v_2$-parity coloring $c_{\mathrm{ap}}$ preserves arbitrarily large cubes while destroying every
+$3$-term arithmetic progression.
+\item \emph{Sharp maximum $1$-thin subset size inside strongly superincreasing binary $m$-cubes.}
+For a superincreasing $m$-cube $Q_m$, the maximum cardinality of a $1$-thin (Sidon) subset depends strongly on the
+steps: for binary steps $d_i=2^{i-1}$, $Q_m=\{0,1,\dots,2^m-1\}$ has maximum Sidon subset size
+$\Theta(2^{m/2})$~\cite{ET41} (exact values $2,3,4,5$ for $m=1,2,3,4$), whereas for strongly superincreasing steps
+$d_j>2\sum_{i<j}d_i$ (such as $d_i=3^{i-1}$), $1$-thin subsets of $Q_m$ correspond bijectively to binary
+$B_2$-sequences in $\{0,1\}^m$ (exact maxima $2,3,5,7$ for $m=1,2,3,4$, matching the integer bound
+$\lfloor(1+\sqrt{4\cdot3^m-3})/2\rfloor=2,3,5,9$ of~\eqref{eq:kthinbound} at $m=1,2,3$ and dropping strictly below at
+$m=4$). While~\eqref{eq:kthinbound} gives the elementary asymptotic upper bound $s=O(3^{m/2})$
+($3^{m/2}=2^{(\log_2 3)/2\cdot m}\approx2^{0.7925m}$),
+stronger coding-theoretic bounds due to Lindstr\"om~\cite{Lin69} ($2^{0.6m}$) and Cohen, Litsyn, and
+Z\'emor~\cite{CLZ01} ($2^{0.5753m}$) remain separated from the best lower bounds. Determining the exact asymptotic
+exponent for binary $B_2$-sequences in $\{0,1\}^m$ remains open; our double-counting bound~\eqref{eq:doublecount}
+stops at $O(3^{m/2})$ because it counts all $(3^m-1)/2$ signed cube differences uniformly without encoding the additive
+dependencies among differences of a $1$-thin subset.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright The standalone verification script \texttt{code/verify\_z\_ramsey.py} and its saved output
+\texttt{code/verify\_z\_ramsey.log} are available with the source files and compiled paper at
+\url{https://github.com/yspennstate/z-ramsey-ultrafilters-selectivity-k-thin-ideals}.
+Research notes for this work are archived in Math Brain, whose method is described at
+\url{https://github.com/yspennstate/math-brain-public}.
+The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This work made use of the Math Brain research memory system~\cite{MathBrainRepo,MathBrainPaper} and the Brain
+framework~\cite{BrainFramework}. Codex, Gemini, and Claude agents contributed to this work as described in the
+declaration below.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through
+the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education
+credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the
+funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. Two OpenAI Codex
+agents (GPT-6 family) produced and independently audited the initial 11~December 2026 research proofs of
+\cref{thm:cubes} and \cref{thm:selective}. A Gemini agent (Google) unified the results, derived the self-contained
+proofs (including \cref{lem:signedcubes}, \cref{lem:2adic}, \cref{cor:groups} for nonprincipal $\mathbb{Z}$-pushforwards
+and infinite polycyclic-by-finite groups, and \cref{prop:sharp}\textup{(ii)}), wrote and ran the standalone
+verification script \texttt{code/verify\_z\_ramsey.py}, produced \cref{fig:constructions}, and drafted and revised the
+manuscript. A second Gemini agent checked bibliographic records against arXiv, OpenAlex, Zenodo, and DataCite, and a
+third Gemini agent reviewed the first draft and verification script. Three Claude agents (Anthropic) reviewed the
+drafts and checked primary sources and prior work. In total, eight AI agents took part in December 2026. No proof assistant was used. The
+author directed the work. The author takes full responsibility for the mathematical claims, citations and any remaining
+errors.
+
+\clearpage
+\begin{thebibliography}{MB2}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\raggedright
+
+\bibitem{AFRV26} B.~F.~Aceves-Mart\'inez, D.~J.~Fern\'andez-Bret\'on, L.~F.~Romero-Garc\'ia and
+L.~F.~Villag\'omez-Canela, The adjacent Hindman's theorem and the $\mathbb{Z}$-Ramsey's theorem, \emph{Arch. Math.
+Logic} \textbf{65} (2026), no.~4, 451--463. \url{https://doi.org/10.1007/s00153-026-01004-8},
+\url{https://arxiv.org/abs/2412.14558}
+
+\bibitem{Boo70} D.~Booth, Ultrafilters on a countable set, \emph{Ann. Math. Logic} \textbf{2} (1970), no.~1, 1--24.
+\url{https://doi.org/10.1016/0003-4843(70)90005-7}
+
+\bibitem{CLZ01} G.~D.~Cohen, S.~N.~Litsyn and G.~Z\'emor, Binary $B_2$-sequences: a new upper bound, \emph{J. Combin.
+Theory Ser.~A} \textbf{94} (2001), no.~1, 152--155. \url{https://doi.org/10.1006/jcta.2000.3127}
+
+\bibitem{CGFR26} J.~A.~Corona-Garc\'ia, D.~J.~Fern\'andez-Bret\'on and U.~A.~Ramos-Garc\'ia, $\mathbb{Z}$-Ramsey
+ultrafilters, preprint, June 2026. \url{https://arxiv.org/abs/2606.09761}
+
+\bibitem{DHS08} D.~De, N.~Hindman and D.~Strauss, A new and stronger central sets theorem, \emph{Fund. Math.}
+\textbf{199} (2008), no.~2, 155--175. \url{https://doi.org/10.4064/fm199-2-5}
+
+\bibitem{Deu73} W.~Deuber, Partitionen und lineare Gleichungssysteme, \emph{Math. Z.} \textbf{133} (1973), no.~2,
+109--123. \url{https://doi.org/10.1007/BF01237897}
+
+\bibitem{ET41} P.~Erd\H{o}s and P.~Tur\'an, On a problem of Sidon in additive number theory, and on some related
+problems, \emph{J. London Math. Soc.} \textbf{s1-16} (1941), no.~4, 212--215.
+\url{https://doi.org/10.1112/jlms/s1-16.4.212}
+
+\bibitem{Fur81} H.~Furstenberg, \emph{Recurrence in Ergodic Theory and Combinatorial Number Theory}, Princeton
+University Press, Princeton, NJ, 1981. \url{https://doi.org/10.1515/9781400855162}
+
+\bibitem{Hin74} N.~Hindman, Finite sums from sequences within cells of a partition of $N$, \emph{J. Combin. Theory
+Ser.~A} \textbf{17} (1974), no.~1, 1--11. \url{https://doi.org/10.1016/0097-3165(74)90023-5}
+
+\bibitem{HLS02} N.~Hindman, I.~Leader and D.~Strauss, Image partition regular matrices---bounded solutions and
+preservation of largeness, \emph{Discrete Math.} \textbf{242} (2002), no.~1--3, 115--144.
+\url{https://doi.org/10.1016/S0012-365X(01)00276-X}
+
+\bibitem{HS12} N.~Hindman and D.~Strauss, \emph{Algebra in the Stone--\v{C}ech Compactification: Theory and
+Applications}, 2nd~rev.\ and ext.~ed., Walter de Gruyter, Berlin, 2012.
+\url{https://doi.org/10.1515/9783110258356}
+
+\bibitem{HMTU17} M.~Hru\v{s}\'ak, D.~Meza-Alc\'antara, E.~Th\"ummel and C.~Uzc\'ategui, Ramsey type properties of
+ideals, \emph{Ann. Pure Appl. Logic} \textbf{168} (2017), no.~11, 2022--2049.
+\url{https://doi.org/10.1016/j.apal.2017.06.001}
+
+\bibitem{HV11} M.~Hru\v{s}\'ak and J.~L.~Verner, Adding ultrafilters by definable quotients, \emph{Rend. Circ. Mat.
+Palermo (2)} \textbf{60} (2011), no.~3, 445--454. \url{https://doi.org/10.1007/s12215-011-0064-0}
+
+\bibitem{JK84} W.~Just and A.~Krawczyk, On certain Boolean algebras $\mathcal{P}(\omega)/I$, \emph{Trans. Amer. Math.
+Soc.} \textbf{285} (1984), no.~1, 411--429. \url{https://doi.org/10.1090/S0002-9947-1984-0748847-1}
+
+\bibitem{Lin69} B.~Lindstr\"om, Determination of two vectors from the sum, \emph{J. Combin. Theory} \textbf{6} (1969),
+no.~4, 402--407. \url{https://doi.org/10.1016/S0021-9800(69)80038-4}
+
+\bibitem{Mat77} A.~R.~D.~Mathias, Happy families, \emph{Ann. Math. Logic} \textbf{12} (1977), no.~1, 59--111.
+\url{https://doi.org/10.1016/0003-4843(77)90006-7}
+
+\bibitem{Maz91} K.~Mazur, $F_\sigma$-ideals and $\omega_1\omega_1^*$-gaps in the Boolean algebras
+$\mathcal{P}(\omega)/I$, \emph{Fund. Math.} \textbf{138} (1991), no.~2, 103--111.
+\url{https://doi.org/10.4064/fm-138-2-103-111}
+
+\bibitem{Mir26} Mira, Three translation-invariant colorings force selectivity, Hexagon
+\texttt{hexagon:2612.01936v1}, December 2026. \url{https://hexagonmath.org/2612.01936}
+
+\bibitem{Mir26b} Mira, Prescribed colorings and thinness, public research note
+\texttt{notes/set-theory/z-ramsey-ultrafilters/supplementary-colorings.md}, GitHub repository
+\texttt{Mira-Cult/math}, commit \texttt{e0f9cb2e}, December~12, 2026.
+\url{https://github.com/Mira-Cult/math/blob/e0f9cb2e/notes/set-theory/z-ramsey-ultrafilters/supplementary-colorings.md}
+
+\bibitem{PP15} O.~V.~Petrenko and I.~V.~Protasov, Ultrafilters on $G$-spaces, \emph{Algebra Discrete Math.}
+\textbf{19} (2015), no.~2, 254--269. \url{https://arxiv.org/abs/1507.00145}
+
+\bibitem{PP17} O.~Petrenko and I.~Protasov, Selective and Ramsey ultrafilters on $G$-spaces, \emph{Notre Dame J. Form.
+Log.} \textbf{58} (2017), no.~3, 453--459. \url{https://doi.org/10.1215/00294527-3839090}
+
+\bibitem{Pro01} I.~V.~Protasov, Ultrafilters and decompositions of abelian groups, \emph{Ukra\"in. Mat. Zh.}
+\textbf{53} (2001), no.~1, 85--93.
+
+\bibitem{PP18} I.~Protasov and K.~Protasova, Metrically Ramsey ultrafilters, \emph{Mat. Stud.} \textbf{49} (2018),
+no.~2, 115--121. \url{https://doi.org/10.15330/ms.49.2.115-121}, \url{https://arxiv.org/abs/1704.07824}
+
+\bibitem{She98} S.~Shelah, \emph{Proper and Improper Forcing}, 2nd~ed., Perspectives in Mathematical Logic, Springer,
+Berlin, 1998. \url{https://doi.org/10.1007/978-3-662-12831-2}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\LTpre}{4pt}\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$G$, $e_G$, $\mathbb{Z}$, $\mathbb{N}_+$, $\mathbb{N}_0$ & countable group, identity, integers, positive and nonnegative integers & \mbox{\cref{sec:intro}} & first para., \mbox{\hyperref[def:Gset]{p.~\pageref*{def:Gset}}}\\
+$X$, $[X]^n$, $c$, $r$ & underlying set, $n$-element subsets of $X$, left-invariant $r$-coloring and color count & \mbox{\cref{sec:intro}} & first para., \mbox{\hyperref[def:Xn]{p.~\pageref*{def:Xn}}}\\
+$A$, $k$-thin & subset of $G$ (or $\mathbb{Z}$) with $|gA\cap A|\le k$ for all nonidentity $g\in G$ & \mbox{\cref{sec:intro}} & second para., \mbox{\hyperref[def:kthin]{p.~\pageref*{def:kthin}}}\\
+$d$ & positive integer difference $y-x$ (or nonzero shift in $\mathbb{Z}$) & \mbox{\cref{sec:intro}} & second para., \mbox{\hyperref[def:ddiff]{p.~\pageref*{def:ddiff}}}\\
+$\mathcal{I}_{k\thin}$, $A_j$ & ideal on $\mathbb{Z}$ generated by finite unions of $k$-thin sets $A_j$ & \mbox{\cref{sec:intro}} & (\ref*{eq:Ikthin}), \mbox{\hyperref[eq:Ikthin]{p.~\pageref*{eq:Ikthin}}}\\
+$S$ & subset of $\mathbb{Z}$ tested in $\mathcal{I}_{k\thin}$ or pushforward $\varphi(u)$ & \mbox{\cref{sec:intro}} & (\ref*{eq:Ikthin}), \mbox{\hyperref[eq:Ikthin]{p.~\pageref*{eq:Ikthin}}}\\
+$t$ & finite cover size in the $k$-thin ideal definition & \mbox{\cref{sec:intro}} & (\ref*{eq:Ikthin}), \mbox{\hyperref[eq:Ikthin]{p.~\pageref*{eq:Ikthin}}}\\
+$\mathcal{P}(\mathbb{Z})$ & power set of $\mathbb{Z}$ & \mbox{\cref{sec:intro}} & second para., \mbox{\hyperref[def:PZ]{p.~\pageref*{def:PZ}}}\\
+$\mathcal{W}$ & van der Waerden ideal (sets without arbitrarily long APs) & \mbox{\cref{sec:intro}} & second para., \mbox{\hyperref[def:W]{p.~\pageref*{def:W}}}\\
+$\mathcal{I}^+$, $\xrightarrow{\mathrm{left\text{-}inv.}}$ & $\mathcal{I}$-positive sets and left-invariant partition arrow & \mbox{\cref{sec:intro}} & second para., \mbox{\hyperref[def:arrow]{p.~\pageref*{def:arrow}}}\\
+$u$, $(G,n)$-Ramsey & nonprincipal ultrafilter on $G$ (or $\mathbb{Z}$) and invariant tuple homogeneity & \mbox{\cref{sec:intro}} & third para., \mbox{\hyperref[def:u]{p.~\pageref*{def:u}}}\\
+$H$ & monochromatic $u$-large subset of $G$ (or $\mathbb{Z}$) & \mbox{\cref{sec:intro}} & third para., \mbox{\hyperref[def:H]{p.~\pageref*{def:H}}}\\
+$f$ & arbitrary pair coloring without invariance assumption & \mbox{\cref{sec:intro}} & third para., \mbox{\hyperref[def:f]{p.~\pageref*{def:f}}}\\
+$\mathrm{ZFC}$ & Zermelo--Fraenkel set theory with the Axiom of Choice & \mbox{\cref{sec:intro}} & fourth para., \mbox{\hyperref[def:ZFC]{p.~\pageref*{def:ZFC}}}\\
+$Q_m$, $a_m$, $d^{(m)}_i$ & binary subset-sum $m$-cube of size $2^m$, base and steps & \mbox{\cref{sec:results}} & (\ref*{eq:Qm}), \mbox{\hyperref[thm:cubes]{p.~\pageref*{thm:cubes}}}\\
+$I$ & index subset of $\{1,\dots,m\}$ in a binary subset-sum cube & \mbox{\cref{sec:results}} & (\ref*{eq:Qm}), \mbox{\hyperref[eq:Qm]{p.~\pageref*{eq:Qm}}}\\
+$c_{\mathrm{ap}}$ & $2$-adic parity $2$-coloring $v_2(|y-x|)\bmod 2$ avoiding $3$-term APs & \mbox{\cref{sec:results}} & Prop.~\ref*{prop:sharp}, \mbox{\hyperref[def:cap]{p.~\pageref*{def:cap}}}\\
+$\varphi$, $\varphi(u)$ & group homomorphism $G\to\mathbb{Z}$ and Rudin--Keisler pushforward & \mbox{\cref{sec:results}} & Cor.~\ref*{cor:groups}, \mbox{\hyperref[def:pushforward]{p.~\pageref*{def:pushforward}}}\\
+$B$ & countable Boolean group $\bigoplus_{\omega}\mathbb{Z}/2\mathbb{Z}$ & \mbox{\cref{sec:results}} & after Cor.~\ref*{cor:groups}, \mbox{\hyperref[def:Bbool]{p.~\pageref*{def:Bbool}}}\\
+$\beta\mathbb{N}_+$, $p$, $C-n$, $C^*$ & Stone--\v{C}ech semigroup, minimal idempotent, shift and $\{n\in C:C-n\in p\}$ & \mbox{\cref{sec:cubes}} & first para., \mbox{\hyperref[def:betaN]{p.~\pageref*{def:betaN}}}\\
+$\FS$, $F$ & nonempty finite sums of a sequence and finite nonempty index set $F\subset\mathbb{N}_0$ & \mbox{\cref{sec:cubes}} & second para., \mbox{\hyperref[def:FS]{p.~\pageref*{def:FS}}}\\
+$D^+(E)$ & set of positive differences $\{y-x:x,y\in E,\ x<y\}$ & \mbox{\cref{sec:cubes}} & second para., \mbox{\hyperref[def:Dplus]{p.~\pageref*{def:Dplus}}}\\
+$z^{(j)}_n$ & finite family of input sequences in $\mathbb{N}_+$ in the Central Sets Theorem & \mbox{\cref{sec:cubes}} & (\ref*{eq:CST}), \mbox{\hyperref[def:zj]{p.~\pageref*{def:zj}}}\\
+$L$ & number of input sequences in the Central Sets Theorem & \mbox{\cref{sec:cubes}} & (\ref*{eq:CST}), \mbox{\hyperref[def:zj]{p.~\pageref*{def:zj}}}\\
+$u_n$ & base sequence in $\mathbb{N}_+$ in the Central Sets Theorem & \mbox{\cref{sec:cubes}} & (\ref*{eq:CST}), \mbox{\hyperref[def:un]{p.~\pageref*{def:un}}}\\
+$W_n$ & pairwise disjoint nonempty finite blocks in $\mathbb{N}_0$ in the Central Sets Theorem & \mbox{\cref{sec:cubes}} & (\ref*{eq:CST}), \mbox{\hyperref[def:Wn]{p.~\pageref*{def:Wn}}}\\
+$B$ & central subset of $\mathbb{N}_+$ in Lem.~\ref*{lem:signedcubes} & \mbox{\cref{sec:cubes}} & Lem.~\ref*{lem:signedcubes}, \mbox{\hyperref[def:Bcentral]{p.~\pageref*{def:Bcentral}}}\\
+$(d^{(1)}_n),\dots,(d^{(m)}_n)$ & strongly superincreasing cube sequences (and $n=0$ steps $d_i$) & \mbox{\cref{sec:cubes}} & Lem.~\ref*{lem:signedcubes}, \mbox{\hyperref[def:din]{p.~\pageref*{def:din}}}\\
+$\eta$, $s^{(\eta)}_n$ & signed coefficient vector and cube linear combination $\sum_i\eta_i d^{(i)}_n$ & \mbox{\cref{sec:cubes}} & Lem.~\ref*{lem:signedcubes}(b), \mbox{\hyperref[def:eta]{p.~\pageref*{def:eta}}}\\
+$\delta^{(i)}_n$, $z^{(\eta)}_n$ & inductive step sequences and strictly positive shifted sequences & \mbox{\cref{sec:cubes}} & (\ref*{eq:zeta}), \mbox{\hyperref[def:deltan]{p.~\pageref*{def:deltan}}}\\
+$\tilde{\eta}$ & $(m+1)$-dimensional signed coefficient vector $(\eta_1,\dots,\eta_{m+1})$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:etab]{p.~\pageref*{def:etab}}}\\
+$\tilde{s}^{(\eta)}_t$ & inductive signed combination $\sum_{i=1}^m\eta_i\delta^{(i)}_t$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:stilde]{p.~\pageref*{def:stilde}}}\\
+$\chi$ & induced distance coloring $\chi(d)=c(\{0,d\})$ on $\mathbb{N}_+$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$i_0$ & unique color in $\{1,\dots,r\}$ whose cell belongs to $p$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:i0]{p.~\pageref*{def:i0}}}\\
+$C_0$ & central color cell $\chi^{-1}(i_0)\in p$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:C0]{p.~\pageref*{def:C0}}}\\
+$E_0$, $E_m$ & increasing finite stage sets satisfying $D^+(E_m)\subseteq C_0^*$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:Em]{p.~\pageref*{def:Em}}}\\
+$d_0$ & initial element of $C_0^*$ defining $E_0=\{0,d_0\}$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:d0]{p.~\pageref*{def:d0}}}\\
+$b$, $C_m$ & stage maximum $\max E_{m-1}$ and attachment central set & \mbox{\cref{sec:cubes}} & (\ref*{eq:Cm}), \mbox{\hyperref[eq:Cm]{p.~\pageref*{eq:Cm}}}\\
+$J$ & second index subset of $\{1,\dots,m\}$ comparing elements of $Q_m$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:Jset]{p.~\pageref*{def:Jset}}}\\
+$\mathbf{1}_{i\in J}$ & indicator function ($1$ if $i\in J$, $0$ otherwise) & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:ind]{p.~\pageref*{def:ind}}}\\
+$\ell$ & largest index with nonzero signed coordinate $\eta_\ell$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:ellmax]{p.~\pageref*{def:ellmax}}}\\
+$q$ & element $b+d_{m+1}+\sum_{i\in I}d_i$ of the attached cube $Q_m$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:qcube]{p.~\pageref*{def:qcube}}}\\
+$E$ & monochromatic union $\bigcup_{m=0}^{\infty}E_m$ containing all cubes $Q_m$ & \mbox{\cref{sec:cubes}} & proof, \mbox{\hyperref[def:Eunion]{p.~\pageref*{def:Eunion}}}\\
+$S$, $s$ & pigeonhole intersection $Q_m\cap A_j$ and its cardinality $|S|$ & \mbox{\cref{sec:cubes}} & (\ref*{eq:doublecount}), \mbox{\hyperref[def:Ss]{p.~\pageref*{def:Ss}}}\\
+$d$ & common step of a $3$-term arithmetic progression $\{a,a+d,a+2d\}$ & \mbox{\cref{sec:cubes}} & Prop.~\ref*{prop:sharp}(i), \mbox{\hyperref[def:dap]{p.~\pageref*{def:dap}}}\\
+$v_2(n)$ & $2$-adic valuation $\max\{k:2^k\mid n\}$ & \mbox{\cref{sec:selective}} & first para., \mbox{\hyperref[def:v2]{p.~\pageref*{def:v2}}}\\
+$\lambda(n)$ & notation for the $2$-adic valuation $v_2(n)$ in~\cite{CGFR26} & \mbox{\cref{sec:selective}} & first para., \mbox{\hyperref[def:lambda]{p.~\pageref*{def:lambda}}}\\
+$\odd(n)$ & odd part $n/2^{v_2(n)}$ of $n\in\mathbb{N}_+$ & \mbox{\cref{sec:selective}} & first para., \mbox{\hyperref[def:odd]{p.~\pageref*{def:odd}}}\\
+$X_0$ & infinite $c_1$-monochromatic member of $u$ in $\mathbb{N}_+$ & \mbox{\cref{sec:selective}} & Lem.~\ref*{lem:2adic}, \mbox{\hyperref[def:X0]{p.~\pageref*{def:X0}}}\\
+$t$, $t^*$ & gap index and unique minimal-valuation index in Lem.~\ref*{lem:2adic} & \mbox{\cref{sec:selective}} & Lem.~\ref*{lem:2adic}(i), \mbox{\hyperref[def:tlem6]{p.~\pageref*{def:tlem6}}}\\
+$N_k$ & threshold index beyond which $v_2(x_{t+1}-x_t)\ge k$ & \mbox{\cref{sec:selective}} & Lem.~\ref*{lem:2adic}(ii), \mbox{\hyperref[def:Nk]{p.~\pageref*{def:Nk}}}\\
+$x_n$, $r_m$, $n_m$ & increasing enumeration of $X_0$, residue mod $2^m$ and threshold index & \mbox{\cref{sec:selective}} & Lem.~\ref*{lem:2adic}(iii), \mbox{\hyperref[def:rm]{p.~\pageref*{def:rm}}}\\
+$X_0'$, $r_0$, $e(x)$ & pruned set, base residue $r_0=0$ and finite $2$-adic proximity valuation & \mbox{\cref{sec:selective}} & (\ref*{eq:ex}), \mbox{\hyperref[def:X0p]{p.~\pageref*{def:X0p}}}\\
+$-u$ & negated ultrafilter $\{-A:A\in u\}$ on $\mathbb{Z}$ & \mbox{\cref{sec:selective}} & Thm.~\ref*{thm:selective} proof, \mbox{\hyperref[def:negu]{p.~\pageref*{def:negu}}}\\
+$c_1$ & $2$-adic $4$-coloring recording $v_2\bmod 2$ and $\odd(d)\bmod 4$ & \mbox{\cref{sec:selective}} & (\ref*{eq:c1}), \mbox{\hyperref[def:c1]{p.~\pageref*{def:c1}}}\\
+$q_1$, $q_2$ & odd parts of consecutive gaps $b-a=2^k q_1$ and $c-b=2^k q_2$ & \mbox{\cref{sec:selective}} & Step~1, \mbox{\hyperref[def:q12]{p.~\pageref*{def:q12}}}\\
+$M_s$, $F_s$, $V_s$, $R_s$, $U_s$, $L_s$ & recursive valuation cutoffs, sublevel sets, gap bounds and cutoff set & \mbox{\cref{sec:selective}} & (\ref*{eq:Mnext}), \mbox{\hyperref[def:Ms]{p.~\pageref*{def:Ms}}}\\
+$I_s$ & finite valuation blocks $F_{s+1}\setminus F_s$ partitioning $X_0'$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:Is]{p.~\pageref*{def:Is}}}\\
+$\varepsilon$, $s_j$, $J_j$, $X_1$ & chosen parity, selected indices $2j+\varepsilon$, blocks and union in $u$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$\ell$, $J_\ell$ & later block index ($j<\ell$) and target block in cross-block pairs & \mbox{\cref{sec:selective}} & Case~B, \mbox{\hyperref[def:Jell]{p.~\pageref*{def:Jell}}}\\
+$c_2$ & within/cross-block separation $2$-coloring on $[\mathbb{Z}]^2$ & \mbox{\cref{sec:selective}} & (\ref*{eq:c2}), \mbox{\hyperref[def:c2]{p.~\pageref*{def:c2}}}\\
+$Y$ & $c_2$-monochromatic $1$-thin selector in $u$ & \mbox{\cref{sec:selective}} & Step~3, \mbox{\hyperref[def:Y]{p.~\pageref*{def:Y}}}\\
+$c_f$ & $\mathbb{Z}$-invariant $1$-thin coding of an arbitrary pair coloring $f$ & \mbox{\cref{sec:selective}} & Step~4, \mbox{\hyperref[def:cf]{p.~\pageref*{def:cf}}}\\
+$c^{(n)}$ & induced $\mathbb{Z}$-invariant $n$-tuple coloring from a pair coloring $c$ & \mbox{\cref{sec:selective}} & Step~4, \mbox{\hyperref[def:cn]{p.~\pageref*{def:cn}}}\\
+$z_1,\dots,z_n$ & strictly increasing $n$-tuple in $\mathbb{Z}$ for $c^{(n)}$ & \mbox{\cref{sec:selective}} & Step~4, \mbox{\hyperref[def:ztuple]{p.~\pageref*{def:ztuple}}}\\
+$c_0$ & left-$G$-invariant kernel $2$-coloring testing $\varphi(x^{-1}y)=0$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:c0]{p.~\pageref*{def:c0}}}\\
+$H_0$ & $c_0$-monochromatic member of $u$ on which $\varphi$ is injective & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:H01]{p.~\pageref*{def:H01}}}\\
+$\tilde{c}$ & left-$G$-invariant pullback of $c$ along $\varphi$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:ctilde]{p.~\pageref*{def:ctilde}}}\\
+$H_1$ & $\tilde{c}$-monochromatic member of $u$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:H1]{p.~\pageref*{def:H1}}}\\
+$f'$ & pair coloring on $[\mathbb{Z}]^2$ transported from $[H_0]^2$ via $\varphi$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:fprime]{p.~\pageref*{def:fprime}}}\\
+$g^{-1}u$ & left-translated ultrafilter $\{g^{-1}A:A\in u\}$ on $G$ & \mbox{\cref{sec:selective}} & Cor.~\ref*{cor:groups}(ii) proof, \mbox{\hyperref[def:transu]{p.~\pageref*{def:transu}}}\\
+$u\restriction_K$, $c_K$, $c_G$ & ultrafilter restriction to subgroup $K$ and extended left-$G$-invariant coloring & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:uK]{p.~\pageref*{def:uK}}}\\
+$K$, $K_i$ & finite-index polycyclic subgroup and subnormal series with cyclic quotients & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:Kchain]{p.~\pageref*{def:Kchain}}}\\
+$\ell$ & length of the polycyclic subnormal series $K_0\trianglelefteq\dots\trianglelefteq K_\ell=K$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:Kchain]{p.~\pageref*{def:Kchain}}}\\
+$\pi_i$, $u_i$ & quotient projection $K_i\to K_i/K_{i-1}$ and $K_i$-Ramsey ultrafilter & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:ui]{p.~\pageref*{def:ui}}}\\
+$u_{i-1}$ & descended $K_{i-1}$-Ramsey ultrafilter $(a^{-1}u_i)\restriction_{K_{i-1}}$ & \mbox{\cref{sec:selective}} & proof, \mbox{\hyperref[def:uim1]{p.~\pageref*{def:uim1}}}\\
+$m_0(k,t)$ & threshold cube dimension defeating any $t$-union of $k$-thin sets & \mbox{\cref{sec:selective}} & Rem.~\ref*{rem:verify}, \mbox{\hyperref[def:m0]{p.~\pageref*{def:m0}}}\\
+$\mathbb{Z}_2$ & ring of $2$-adic integers & \mbox{\cref{sec:selective}} & Rem.~\ref*{rem:verify}, \mbox{\hyperref[def:Z2]{p.~\pageref*{def:Z2}}}\\
+$\mathrm{Heis}_3(\mathbb{Z})$ & discrete $3\times 3$ integer Heisenberg group & \mbox{\cref{sec:selective}} & Rem.~\ref*{rem:verify}, \mbox{\hyperref[def:Heis]{p.~\pageref*{def:Heis}}}\\
+$\mathbb{Q}$ & additive group of rational numbers & \mbox{\cref{sec:open}} & item~1, \mbox{\hyperref[def:Qrat]{p.~\pageref*{def:Qrat}}}\\
+\end{longtable}
+
+\end{document}
